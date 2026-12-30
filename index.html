@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 67 — مختبر هندسة السدود والخزانات والمفيضات | Dam, Reservoir &amp; Spillway Engineering Lab</title>
+<meta name="description" content="Interactive educational dam engineering lab: gravity-dam stability, reservoir storage, ogee spillway and gates, level-pool flood routing, seepage and piping, embankment slope/filter/consolidation, hydropower and water hammer, sedimentation and freeboard screening, strict CSV analysis. المطور مرتضى / Developer Mortada.">
+<style>
+:root{color-scheme:dark;--bg:#050b1d;--panel:rgba(13,30,64,.88);--panel2:rgba(10,24,52,.94);--ink:#e8f3ff;--mut:#a5c8ea;--em:#34d399;--sky:#7dd3fc;--vio:#a78bfa;--red:#ef4444;--amber:#fbbf24;--line:rgba(125,211,252,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -5%,#0d3a2e 0,transparent 60%),radial-gradient(900px 550px at 5% 0,#2a1650 0,transparent 55%),var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));z-index:60}
+#mzGlow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(52,211,153,.16),transparent 65%);z-index:0;transform:translate(-50%,-50%);left:50%;top:20%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 16px 110px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:#0b2a4a;color:#fff;padding:8px 14px;border-radius:10px;z-index:70}
+.skip:focus{top:8px}
+nav{-webkit-backdrop-filter:blur(14px) saturate(1.4);position:sticky;top:8px;z-index:50;display:flex;flex-wrap:nowrap;gap:6px;align-items:center;background:rgba(8,20,44,.9);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+.navlinks{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}
+#langBtn{flex:0 0 auto}
+nav a{color:var(--ink);text-decoration:none;padding:11px 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-size:.92rem;white-space:nowrap}
+nav a:hover,nav a:focus{background:rgba(56,189,248,.18)}
+.btn{cursor:pointer;border:1px solid rgba(52,211,153,.55);color:#04160f;font-weight:700;border-radius:12px;padding:9px 16px;min-height:44px;background:linear-gradient(100deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;animation:flow 6s linear infinite;position:relative;overflow:hidden;font:inherit;white-space:nowrap;transition:filter .15s ease,transform .15s ease,opacity .15s ease}
+.btn.ghost{background:rgba(14,32,66,.92);color:var(--ink);border-color:var(--line)}
+.btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px);filter:brightness(.95)}
+.btn:disabled{opacity:.45;cursor:not-allowed;animation:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+.chip{transition:background .15s ease,transform .15s ease,border-color .15s ease}
+.chip:hover{border-color:var(--em);background:rgba(20,50,90,.95)}
+button:focus-visible,a:focus-visible,.eq:focus-visible,input:focus-visible,textarea:focus-visible,.eq:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@keyframes flow{to{background-position:240% 0}}
+.hero{margin-top:16px}
+.mz-scene{height:300px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#0d3a2e,#123a5e 45%,#07122b 78%);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mz-scene canvas{width:100%;height:100%;display:block}
+h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.25;margin:18px 0 6px;background:linear-gradient(100deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+.sub{color:var(--mut);font-size:1.05rem;margin:0 0 8px}
+.credit{font-weight:700}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:3px 2px;color:var(--sky);font-size:.88rem;background:rgba(14,32,66,.7)}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(80,55,5,.35);border-radius:14px;padding:12px 16px;margin:14px 0}
+.card{scroll-margin-top:96px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin:22px 0;backdrop-filter:blur(10px);position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(190,230,255,.08)}
+.card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;animation:flow 8s linear infinite}
+.card h2{margin:0 0 6px;font-size:1.45rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ic{width:34px;height:34px;flex:0 0 34px;color:var(--em);animation:bob 3.2s ease-in-out infinite;transition:transform .2s ease}
+.card h2:hover .ic{animation:none;transform:scale(1.15) rotate(-4deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.note{color:var(--mut);margin:4px 0 14px}
+.eq{background:rgba(6,18,40,.85);border:1px dashed rgba(125,211,252,.45);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.95rem;overflow-x:auto}
+.eq code{color:var(--sky);direction:ltr;unicode-bidi:embed;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+label.f{display:block;background:var(--panel2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:10px 12px}
+label.f span{display:block;font-size:.9rem;color:var(--mut);margin-bottom:6px}
+label.f input,label.f select{width:100%;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;min-height:44px}
+label.f input:hover,label.f select:hover,textarea:hover{border-color:rgba(125,211,252,.7)}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--red)!important;box-shadow:0 0 0 2px rgba(239,68,68,.35)}
+table.rose{width:100%;border-collapse:collapse;margin-top:12px;background:var(--panel2);border:1px solid rgba(125,211,252,.22);border-radius:14px;overflow:hidden}
+table.rose caption{text-align:start;color:var(--mut);font-size:.92rem;padding:10px 12px}
+table.rose th,table.rose td{padding:8px 10px;border-top:1px solid rgba(125,211,252,.15);text-align:start;font-size:.95rem}
+table.rose input{width:100%;min-width:76px;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;min-height:44px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:16px}
+.out{background:linear-gradient(160deg,rgba(6,40,34,.9),rgba(10,24,52,.95));border:1px solid rgba(52,211,153,.4);border-radius:14px;padding:12px 14px}
+.out .k{color:var(--mut);font-size:.9rem}
+.out .v{font-size:1.5rem;font-weight:800;color:var(--em);direction:ltr;text-align:start;unicode-bidi:embed;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.out .u{color:var(--sky);font-size:.9rem;font-weight:600}
+.err{display:none;border:1px solid rgba(239,68,68,.6);background:rgba(80,10,10,.35);border-radius:12px;padding:10px 14px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#fca5a5;font-weight:600}
+.err.show{display:block}
+.status{margin-top:12px;color:var(--sky);font-weight:600;overflow-wrap:anywhere}
+.status.alert{color:var(--amber)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden;animation:pulseGlow 4.5s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:1.2s}.kpi:nth-child(3n+1){animation-delay:.5s}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:240% 100%;animation:flow 6s linear infinite}
+.kpi .k{color:var(--mut);font-size:.88rem;min-height:2.6em}
+.kpi .v{font-size:1.5rem;font-weight:800;background:linear-gradient(100deg,var(--em),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start;unicode-bidi:embed;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpi .u{color:var(--mut);font-size:.85rem}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(52,211,153,0)}50%{box-shadow:0 0 22px rgba(52,211,153,.28)}}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-top:16px}
+.chartbox{background:var(--panel2);border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:12px}
+.chartbox h3{margin:0 0 8px;font-size:1rem}
+.chartbox canvas{width:100%;height:220px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:5px}
+.log{background:rgba(4,12,28,.9);border:1px solid rgba(125,211,252,.25);border-radius:14px;padding:10px 14px;margin-top:14px;max-height:180px;overflow-y:auto;font-size:.9rem}
+.log div{padding:3px 0;border-bottom:1px dashed rgba(125,211,252,.15)}
+.log div:last-child{border-bottom:none}
+.log time{color:var(--sky);direction:ltr;unicode-bidi:embed}
+textarea{width:100%;min-height:170px;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:16px;direction:ltr;text-align:left}
+.rowbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+footer{margin-top:22px;border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(10,24,52,.72);color:var(--mut)}
+footer a{color:var(--sky);display:inline-flex;align-items:center;min-height:44px;padding:6px 4px;border-radius:8px}
+footer a:hover{background:rgba(56,189,248,.15)}
+#howto ol{padding-inline-start:22px}#howto li{margin:8px 0}
+.sab-fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:80;width:68px;height:68px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 12px 32px rgba(239,68,68,.45);animation:bob 3s ease-in-out infinite;padding:0}
+.sab-fab:hover{filter:brightness(1.1)}
+.sab-fab .eye{position:absolute;top:24px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+.sab-fab .eye.l{left:17px}.sab-fab .eye.r{right:17px}
+.sab-fab .pupil{position:absolute;width:7px;height:9px;background:#111827;border-radius:50%;left:3px;top:4px;transition:transform .08s linear}
+.sab-panel{position:fixed;bottom:96px;inset-inline-end:18px;z-index:81;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));height:min(560px,calc(100dvh - 120px));background:rgba(8,20,44,.97);border:1px solid var(--line);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.sab-panel.open{display:flex}
+.sab-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sab-head .ball{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);position:relative;flex:0 0 38px}
+.sab-head .ball i{position:absolute;top:13px;width:7px;height:10px;background:#fff;border-radius:50%}
+.sab-head .ball i:first-child{left:10px}.sab-head .ball i:last-child{right:10px}
+.sab-head h3{margin:0;font-size:1.05rem;flex:1}
+.sab-close{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font:inherit}
+.sab-close:hover{border-color:var(--em);background:rgba(56,189,248,.15)}
+.sab-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.msg.bot{background:rgba(14,32,66,.95);border:1px solid rgba(125,211,252,.3);align-self:flex-start}
+.msg.user{background:linear-gradient(120deg,rgba(52,211,153,.3),rgba(125,211,252,.3));border:1px solid rgba(52,211,153,.45);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+.chip{min-height:44px;cursor:pointer;border:1px solid var(--line);background:rgba(14,32,66,.9);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem}
+.sab-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.sab-form input{flex:1;min-width:0;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;min-height:44px}
+@media (max-width:560px){.wrap{padding:6px 10px 110px}.card{padding:11px 10px;margin:10px 0}.card h2{font-size:1.15rem;line-height:1.35}.ic{width:28px;height:28px;flex-basis:28px}.hero{margin-top:6px}.mz-scene{height:200px}h1{font-size:1.35rem;line-height:1.3;margin:8px 0 2px}.sub{font-size:.88rem;line-height:1.5;margin:0 0 4px}.credit{font-size:.82rem;line-height:1.45;margin:2px 0}.hero>p:not(.sub):not(.credit){margin:4px 0;line-height:1.4}.badge{font-size:.72rem;padding:1px 7px;margin:2px 1px}.warn{font-size:.82rem;line-height:1.45;padding:7px 10px;margin:8px 0}.note{font-size:.88rem;line-height:1.5;margin:2px 0 8px}.kpis{gap:8px;margin-top:8px}.kpi{padding:10px}.kpi .k{font-size:.8rem;line-height:1.4;min-height:2.2em}.kpi .v{font-size:1.28rem;line-height:1.3}.kpi .u{font-size:.78rem;line-height:1.35}nav{top:4px;padding:5px 8px}nav a{padding:8px}.sab-panel{inset-inline-end:12px;bottom:92px}table.rose th,table.rose td{padding:6px 6px;font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#mzGlow{display:none}}
+.chk{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:10px 12px;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--em)}.chk span{font-size:.93rem}
+</style></head>
+<body>
+<div id="mzScroll"></div><div id="mzGlow" aria-hidden="true"></div>
+<div class="wrap">
+<a class="skip" href="#dashboard" data-i18n="skip">تخطَّ إلى لوحة التحكم</a>
+<nav id="mainNav" aria-label="تنقّل LAB 67">
+<div class="navlinks">
+<a href="#dashboard" data-i18n="navDash">لوحة التحكم</a>
+<a href="#m1" data-i18n="nav1">استقرار السد</a>
+<a href="#m2" data-i18n="nav2">الخزان والتخزين</a>
+<a href="#m3" data-i18n="nav3">المفيض والبوابات</a>
+<a href="#m4" data-i18n="nav4">توجيه الفيضان</a>
+<a href="#m5" data-i18n="nav5">التسرب والرفع</a>
+<a href="#m6" data-i18n="nav6">السد الركامي</a>
+<a href="#m7" data-i18n="nav7">الطاقة المائية</a>
+<a href="#m8" data-i18n="nav8">الترسيب والسلامة</a>
+<a href="#m9" data-i18n="nav9">CSV</a>
+<a href="#howto" data-i18n="howTitle">طريقة الاستخدام</a>
+</div>
+<button class="btn ghost" id="langBtn" type="button">English</button>
+</nav>
+<header class="hero">
+<div class="mz-scene"><canvas id="heroCanvas" role="img" aria-label="مشهد سد متحرك: خزان بموجات متحركة وجسم سد خرساني ومفيض يتدفق ومحطة طاقة"></canvas></div>
+<h1 data-i18n="title">LAB 67 — مختبر هندسة السدود والخزانات والمفيضات</h1>
+<p class="sub" data-i18n="subtitle">مختبر جامعي تفاعلي: استقرار سد جاذبي لكل متر، منحنى مساحة–ارتفاع وتخزين الخزان، مفيض أوجي وبوابات وقفزة هيدروليكية، توجيه فيضان بطريقة Modified Puls، تسرب ورفع وأنابيب، سد ركامي ومرشحات وهبوط، طاقة مائية ومطرقة مائية، ترسيب وخلوص وقائمة فحص تعليمية، وتحليل CSV صارم — كلها محسوبة حياً في متصفحك.</p>
+<p class="credit"><span data-i18n="credit">المطور مرتضى / Developer Mortada</span> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</p>
+<p><span class="badge" data-i18n="badge1">حسابات حقيقية في المتصفح</span> <span class="badge" data-i18n="badge2">نماذج مبسّطة موسومة صراحة</span> <span class="badge" data-i18n="badge3">عيّنات اصطناعية موسومة</span> <span class="badge" data-i18n="badge4">عربي RTL / English LTR</span></p>
+<div class="warn" data-i18n="disclaimer">تعليمي فقط: هذا المختبر ليس تصميم سد ولا تقييم سلامة سد رسمي ولا فحص مطابقة كود ولا بديلاً عن مهندس سدود مرخّص أو جهة تنظيمية. كل النماذج مبسّطة وموسومة داخل كل قسم مع حدودها، ولا تُستخدم لقرارات تصميم أو تشغيل أو سلامة أو إخلاء حقيقية.</div>
+</header>
+<main>
+<section class="card" id="dashboard" tabindex="-1">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i18n="dashTitle">لوحة التحكم الحية — ١٤ مؤشراً</span></h2>
+<p class="note" data-i18n="dashNote">كل مؤشر محسوب حياً من مدخلاتك الحالية في الأقسام التسعة. غيّر أي قيمة وستتحدث اللوحة والرسوم فوراً؛ المدخل غير الصالح يُظهر — بدل نتيجة قديمة.</p>
+<div class="kpis" id="kpiGrid"></div>
+<div class="charts">
+<div class="chartbox"><h3 data-i18n="chartDash1">منحنى تخزين الخزان مقابل العمق (Mm³)</h3><canvas id="chartStoreDash" role="img" aria-label="رسم منحنى التخزين"></canvas></div>
+<div class="chartbox"><h3 data-i18n="chartDash2">هيدروغراف وارد اصطناعي موسوم/خارج — توجيه الفيضان (m³/s)</h3><canvas id="chartRouteDash" role="img" aria-label="رسم هيدروغراف التوجيه"></canvas></div>
+<div class="chartbox"><h3 data-i18n="chartDash3">توزيع ضغط الرفع تحت القاعدة (kPa)</h3><canvas id="chartUpliftDash" role="img" aria-label="رسم ضغط الرفع"></canvas></div>
+</div>
+<div class="rowbtns">
+<button class="btn" id="expCsv" type="button" data-i18n="expCsv">تصدير النتائج CSV</button>
+<button class="btn ghost" id="expJson" type="button" data-i18n="expJson">تصدير JSON</button>
+</div>
+<p class="status" id="exportStatus" role="status"></p>
+<h3 data-i18n="logTitle">سجل الأحداث</h3>
+<div class="log" id="eventLog" aria-live="polite"></div>
+</section>
+
+<section class="card" id="m1">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 21V4h4l8 17M2 21h20M6 10c2-1.5 4 1.5 6 0"/></svg><span data-i18n="m1Title">١ · استقرار سد جاذبي خرساني (لكل متر طول)</span></h2>
+<p class="note" data-i18n="m1Note">مقطع ثنائي الأبعاد لكل متر: وجه منبع عمودي وقمة بعرض a وقاعدة B، وزن شبه منحرف، قوى هيدروستاتيكية منبع/مصب، رفع بتوزيع خطي مقطوع عند مصرف بكفاءة مدخلة E (ضغط المصرف = ضغط المصب + (1−E) من الفرق عن الخطي)، وحمل زلزالي شبه ساكن kh موسوم مع ضغط هيدروديناميكي Westergaard مبسّط موسوم. المحصلة واللامركزية وضغطا القاعدة وFS الانزلاق والانقلاب وشرط الثلث الأوسط. نموذج تعليمي مبسّط: لا شقوق ولا تفاعل أساس ولا تحليل ديناميكي ولا فحص إجهاد داخلي — ليس تصميم سد ولا تقييم سلامة.</p>
+<div class="eq" tabindex="0"><code>W=γc·H(a+B)/2 · Pu=½γwH₁² · U=∫p(x)dx (drain-reduced) · e=xR−B/2 · q=V/B(1±6e/B) · FS_slide=(μV+cB)/ΣH · Pw=0.583·kh·γwH₁² (Westergaard, simplified/labelled)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inDamH">ارتفاع السد H (m)</span><input id="damH" type="number" step="any" value="60" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inCrestW">عرض القمة a (m)</span><input id="crestW" type="number" step="any" value="6" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inBaseW">عرض القاعدة B (m)</span><input id="baseW" type="number" step="any" value="45" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inGammaC">وزن الخرسانة الحجمي γc (kN/m³)</span><input id="gammaC" type="number" step="any" value="24" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inH1">عمق الماء منبع H₁ (m)</span><input id="h1" type="number" step="any" value="55" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inH2">عمق الماء مصب H₂ (m)</span><input id="h2" type="number" step="any" value="5" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inDrainX">موضع المصرف من الكعب (m)</span><input id="drainX" type="number" step="any" value="8" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inDrainE">كفاءة المصرف E (0–1)</span><input id="drainE" type="number" step="any" value="0.7" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inMu">معامل الاحتكاك μ (–)</span><input id="mu" type="number" step="any" value="0.75" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inCoh">تماسك القاعدة c (kPa)</span><input id="coh" type="number" step="any" value="50" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inKh">معامل زلزالي شبه ساكن kh (–) موسوم</span><input id="kh" type="number" step="any" value="0.05" aria-describedby="err1"></label>
+</div>
+<div class="res" id="res1"></div><div class="err" id="err1" role="alert"></div><div class="status alert" id="warn1" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart1">ضغط الرفع تحت القاعدة (kPa) وموضع المحصلة</h3><canvas id="chartUplift" role="img" aria-label="رسم ضغط الرفع"></canvas></div></div>
+</section>
+
+<section class="card" id="m2">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15c3-2 6 2 9 0s6 2 9 0M3 20c3-2 6 2 9 0s6 2 9 0M7 11V5h10v6"/></svg><span data-i18n="m2Title">٢ · الخزان والتخزين: منحنى مساحة–ارتفاع</span></h2>
+<p class="note" data-i18n="m2Note">مساحة سطح A(z)=A₀(z/H)^m عند عمق z فوق القاع، وA₀ مساحة منسوب الإمداد الكامل FSL عند العمق H، والحجم تكاملها التحليلي. تخزين ميت حتى عمق الميت، وحي بين الميت وFSL، وفيضان بين FSL وأقصى منسوب. تبخر على مساحة FSL وتسرب وطلب ووارد متوسط: أيام الإمداد من التخزين الحي بصافي سحب موجب فقط، والعائد المبسّط الموسوم = وارد − خسائر + حي/(مدة جفاف مدخلة) — ليس محاكاة تشغيل ولا دراسة عائد موثوقية.</p>
+<div class="eq" tabindex="0"><code>A(z)=A₀(z/H)^m · V(z)=A₀H/(m+1)·(z/H)^(m+1) · days=V_live/(Q_demand+Q_evap+Q_seep−Q_in) · yield≈Q_in−losses+V_live/T_drought (simplified/labelled)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inArea0">مساحة FSL ‏A₀ (km²)</span><input id="area0" type="number" step="any" value="12" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inDepthH">عمق FSL فوق القاع H (m)</span><input id="depthH" type="number" step="any" value="55" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inExpM">أس المنحنى m (–)</span><input id="expM" type="number" step="any" value="1.8" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inDeadZ">عمق التخزين الميت (m)</span><input id="deadZ" type="number" step="any" value="15" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inMaxZ">عمق أقصى منسوب فيضان (m)</span><input id="maxZ" type="number" step="any" value="58" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inEvap">تبخر (mm/day)</span><input id="evap" type="number" step="any" value="5" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inSeep">تسرب (m³/s)</span><input id="seep" type="number" step="any" value="0.4" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inDemand">طلب (m³/s)</span><input id="demand" type="number" step="any" value="14" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inInflow">وارد متوسط (m³/s)</span><input id="inflow" type="number" step="any" value="9" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inDrought">مدة جفاف للعائد المبسّط (day)</span><input id="drought" type="number" step="any" value="180" aria-describedby="err2"></label>
+</div>
+<div class="res" id="res2"></div><div class="err" id="err2" role="alert"></div><div class="status alert" id="warn2" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart2">التخزين التراكمي مقابل العمق (Mm³)</h3><canvas id="chartStore" role="img" aria-label="رسم منحنى التخزين"></canvas></div></div>
+</section>
+
+<section class="card" id="m3">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4v8c0 5 4 8 10 8h6M4 8c4 0 6 2 6 6M14 20v-4"/></svg><span data-i18n="m3Title">٣ · المفيض والبوابات والقفزة الهيدروليكية</span></h2>
+<p class="note" data-i18n="m3Note">مفيض أوجي Q=C·Le·H^1.5 بطول فعال Le بعد انكماش ركائز ودعامات (Le=L−2(nKp+Ka)H)، وبوابة بفتحة orifice ‏Q=Cd·b·e·√(2gHg)، وعدد فرود وعمق تابع للقفزة الهيدروليكية وطول حوض مبسّط موسوم Lb≈6.1y₂، ومؤشر تكهف مبسّط موسوم σ=(h_atm−h_vap)/(V²/2g) للفرز التعليمي فقط — ليس تصميم مفيض ولا فحص تكهف ولا تحليل CFD.</p>
+<div class="eq" tabindex="0"><code>Le=L−2(nKp+Ka)H · Q=C·Le·H^1.5 · Q_gate=Cd·b·e·√(2gHg) · Fr₁=V₁/√(gy₁) · y₂=y₁/2(√(1+8Fr₁²)−1) · σ=(h_atm−h_vap)/(V²/2g) (simplified/labelled)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inCrestL">طول قمة المفيض L (m)</span><input id="crestL" type="number" step="any" value="60" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inCoefC">معامل التصريف C (m^0.5/s)</span><input id="coefC" type="number" step="any" value="2.1" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inHeadH">رأس فوق القمة H (m)</span><input id="headH" type="number" step="any" value="4" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inPiers">عدد الركائز n (–)</span><input id="piers" type="number" step="any" value="5" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inKp">معامل انكماش ركيزة Kp (–)</span><input id="kp" type="number" step="any" value="0.02" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inKa">معامل انكماش دعامة Ka (–)</span><input id="ka" type="number" step="any" value="0.1" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inGateB">عرض البوابة b (m)</span><input id="gateB" type="number" step="any" value="10" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inGateE">فتحة البوابة e (m)</span><input id="gateE" type="number" step="any" value="2" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inGateCd">معامل بوابة Cd (–)</span><input id="gateCd" type="number" step="any" value="0.65" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inGateHg">رأس لمركز الفتحة Hg (m)</span><input id="gateHg" type="number" step="any" value="20" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inChuteW">عرض المجرى/الحوض (m)</span><input id="chuteW" type="number" step="any" value="50" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inY1">عمق عند القدم y₁ (m)</span><input id="y1" type="number" step="any" value="1.2" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inChuteV">سرعة مجرى لفحص التكهف (m/s)</span><input id="chuteV" type="number" step="any" value="25" aria-describedby="err3"></label>
+</div>
+<div class="res" id="res3"></div><div class="err" id="err3" role="alert"></div><div class="status alert" id="warn3" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart3">تصريف المفيض مقابل الرأس (m³/s)</h3><canvas id="chartSpill" role="img" aria-label="رسم تصريف المفيض"></canvas></div></div>
+</section>
+
+<section class="card" id="m4">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20h18M3 16c4-8 7-12 10-12 2 0 3 4 8 6M3 20c5-4 8-6 11-6 3 0 4 2 7 2"/></svg><span data-i18n="m4Title">٤ · توجيه فيضان Level-pool بطريقة Modified Puls</span></h2>
+<p class="note" data-i18n="m4Note">توجيه فعلي خطوة بخطوة على هيدروغراف وارد اصطناعي موسوم (مثلثي أو غاما بمعاملات مدخلة) فوق قاعدة تصريف مدخلة: تخزين من منحنى مساحة–ارتفاع خاص بهذا القسم، وخارج = قاعدة + C·L·(z−z_crest)^1.5 فوق القمة، وحل Modified Puls بالتنصيف كل خطوة. ذروة خارجة وتوهين وتأخر وأقصى منسوب. افتراض سطح مستوٍ Level-pool موسوم — ليس توجيه موجة ديناميكي ولا تنبؤ فيضان.</p>
+<div class="eq" tabindex="0"><code>(2S₂/Δt+O₂)=(I₁+I₂)+(2S₁/Δt−O₁) · O=Q_base+C·L·max(0,z−z_crest)^1.5 · synthetic inflow hydrograph (labelled)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inShape">شكل الهيدروغراف الاصطناعي الموسوم</span><select id="shape" aria-describedby="err4"><option value="tri" data-i18n="optTri">مثلثي</option><option value="gamma" data-i18n="optGamma">غاما</option></select></label>
+<label class="f"><span data-i18n="inPeakQ">ذروة واردة كلية (m³/s)</span><input id="peakQ" type="number" step="any" value="1800" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inTp">زمن الذروة tp (h)</span><input id="tp" type="number" step="any" value="14" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inTb">قاعدة المثلث / مدة المحاكاة (h)</span><input id="tb" type="number" step="any" value="60" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inGammaK">معامل غاما k (–)</span><input id="gammaK" type="number" step="any" value="4" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inBaseQ">تصريف قاعدة (m³/s)</span><input id="baseQ" type="number" step="any" value="50" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inRouteArea">مساحة FSL للتوجيه (km²)</span><input id="routeArea" type="number" step="any" value="12" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inRouteM">أس منحنى التوجيه m (–)</span><input id="routeM" type="number" step="any" value="1.8" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inCrestZ">عمق قمة المفيض z_crest (m)</span><input id="crestZ" type="number" step="any" value="55" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inRouteC">معامل مفيض التوجيه C</span><input id="routeC" type="number" step="any" value="2.1" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inRouteL">طول مفيض التوجيه L (m)</span><input id="routeL" type="number" step="any" value="80" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inDt">خطوة زمنية Δt (h)</span><input id="dt" type="number" step="any" value="1" aria-describedby="err4"></label>
+</div>
+<div class="res" id="res4"></div><div class="err" id="err4" role="alert"></div><div class="status alert" id="warn4" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart4">وارد وخارج عبر الزمن (m³/s) — اصطناعي موسوم</h3><canvas id="chartRoute" role="img" aria-label="رسم هيدروغراف التوجيه"></canvas></div></div>
+</section>
+
+<section class="card" id="m5">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 5v14M16 5v14"/></svg><span data-i18n="m5Title">٥ · التسرب والرفع: Darcy وشبكة جريان وأنابيب</span></h2>
+<p class="note" data-i18n="m5Note">تسرب شبكة جريان q=k·H·Nf/Nd لكل متر وكلّي بطول سد مدخل، وتدرج خروج من هبوط آخر حقل على طول حقل أخير مدخل، وتدرج حرج ic=(Gs−1)/(1+e) وFS أنابيب piping=ic/i_exit، وسرعة دارسي ومسامية وزمن عبور، وتوزيع رفع مع مصرف بنفس نموذج القسم ١. شبكة جريان تعليمية بأعداد مدخلة — ليست تحليل عناصر محدودة ولا تقييم تسرب حقيقي.</p>
+<div class="eq" tabindex="0"><code>q=k·H·Nf/Nd · i_exit=(H/Nd)/l_last · ic=(Gs−1)/(1+e) · FS_piping=ic/i_exit · v=k·H/B · v_pore=v/n (شبكة جريان تعليمية موسومة / educational flow net, labelled)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inPermK">نفاذية k (m/s)</span><input id="permK" type="number" step="any" value="0.00001" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inHeadDiff">فرق رأس H (m)</span><input id="headDiff" type="number" step="any" value="50" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inNf">قنوات جريان Nf (–)</span><input id="nf" type="number" step="any" value="6" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inNd">هبوطات جهد Nd (–)</span><input id="nd" type="number" step="any" value="14" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inDamLen">طول السد على القمة (m)</span><input id="damLen" type="number" step="any" value="400" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inLastField">طول آخر حقل عند الخروج (m)</span><input id="lastField" type="number" step="any" value="6" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inGs">كثافة نسبية Gs (–)</span><input id="gs" type="number" step="any" value="2.65" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inVoidE">نسبة فراغ e (–)</span><input id="voidE" type="number" step="any" value="0.65" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inSeepBase">عرض قاعدة لمسار التسرب B (m)</span><input id="seepBase" type="number" step="any" value="45" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inSeepH1">عمق منبع للرفع H₁ (m)</span><input id="seepH1" type="number" step="any" value="55" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inSeepH2">عمق مصب للرفع H₂ (m)</span><input id="seepH2" type="number" step="any" value="5" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inSeepDrainX">موضع مصرف من الكعب (m)</span><input id="seepDrainX" type="number" step="any" value="8" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inSeepDrainE">كفاءة مصرف E (0–1)</span><input id="seepDrainE" type="number" step="any" value="0.7" aria-describedby="err5"></label>
+</div>
+<div class="res" id="res5"></div><div class="err" id="err5" role="alert"></div><div class="status alert" id="warn5" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart5">ضغط الرفع مع مصرف وبدونه (kPa)</h3><canvas id="chartSeep" role="img" aria-label="رسم الرفع مع وبدون مصرف"></canvas></div></div>
+</section>
+
+<section class="card" id="m6">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20L11 6h4l6 14M3 20h18M8 13h9"/></svg><span data-i18n="m6Title">٦ · سد ركامي: منحدر ومرشح وهبوط انضغاط</span></h2>
+<p class="note" data-i18n="m6Note">استقرار منحدر لانهائي مع نسبة ضغط مسامي ru موسومة (u=ru·γz)، ومعايير مرشح Terzaghi الكلاسيكية (احتجاز D15f/d85b≤5 ونفاذية D15f/d15b≥4)، وهبوط انضغاط Terzaghi أحادي البعد بعامل زمن تقريبي موسوم لدرجة الانضغاط U(Tv). نماذج تعليمية مبسّطة — ليست تحليل استقرار منحدر بأسطح انزلاق ولا تصميم مرشح ولا تنبؤ هبوط ميداني.</p>
+<div class="eq" tabindex="0"><code>FS=[c′+(γz·cos²β−u)tanφ′]/(γz·sinβ·cosβ), u=ru·γz (labelled) · s=H₀/(1+e₀)·Cc·log₁₀((σ₀′+Δσ)/σ₀′) · Tv=cv·t/Hdr², U(Tv) approx. (labelled)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inBeta">زاوية المنحدر β (°)</span><input id="beta" type="number" step="any" value="24" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inSlipZ">عمق سطح الانزلاق z (m)</span><input id="slipZ" type="number" step="any" value="4" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inGammaS">وزن التربة γ (kN/m³)</span><input id="gammaS" type="number" step="any" value="19" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inCohP">تماسك فعّال c′ (kPa)</span><input id="cohP" type="number" step="any" value="5" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inPhiP">زاوية احتكاك φ′ (°)</span><input id="phiP" type="number" step="any" value="34" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inRu">نسبة ضغط مسامي ru (–) موسومة</span><input id="ru" type="number" step="any" value="0.2" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inD15f">مرشح D15f (mm)</span><input id="d15f" type="number" step="any" value="0.6" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inD85b">قاعدة d85b (mm)</span><input id="d85b" type="number" step="any" value="8" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inD15b">قاعدة d15b (mm)</span><input id="d15b" type="number" step="any" value="0.08" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inLayerH">سماكة طبقة الانضغاط H₀ (m)</span><input id="layerH" type="number" step="any" value="6" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inE0">نسبة فراغ ابتدائية e₀ (–)</span><input id="e0" type="number" step="any" value="0.9" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inCc">مؤشر انضغاط Cc (–)</span><input id="cc" type="number" step="any" value="0.35" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inSig0">إجهاد فعّال ابتدائي σ₀′ (kPa)</span><input id="sig0" type="number" step="any" value="80" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inDSig">زيادة إجهاد Δσ (kPa)</span><input id="dSig" type="number" step="any" value="60" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inCv">معامل انضغاط cv (m²/yr)</span><input id="cv" type="number" step="any" value="2" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inDrainage">تصريف الطبقة</span><select id="drainage" aria-describedby="err6"><option value="double" data-i18n="optDouble">مزدوج</option><option value="single" data-i18n="optSingle">أحادي</option></select></label>
+<label class="f"><span data-i18n="inConsT">زمن الانضغاط t (yr)</span><input id="consT" type="number" step="any" value="1" aria-describedby="err6"></label>
+</div>
+<div class="res" id="res6"></div><div class="err" id="err6" role="alert"></div><div class="status alert" id="warn6" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart6">FS المنحدر مقابل ru</h3><canvas id="chartSlope" role="img" aria-label="رسم FS مقابل ru"></canvas></div></div>
+</section>
+
+<section class="card" id="m7">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg><span data-i18n="m7Title">٧ · طاقة مائية وأعمال مخرج ومطرقة مائية</span></h2>
+<p class="note" data-i18n="m7Note">قدرة P=ρgQHη برأس صافٍ بعد فقد احتكاك Darcy–Weisbach وفقد موضعي بأنبوب ضغط، وطاقة سنوية بعامل سعة مدخل، ومطرقة مائية Joukowsky ‏ΔH=aΔV/g مع تخفيض مبسّط موسوم عند إغلاق أبطأ من زمن الموجة الحرج 2L/a. تعليمي فقط — ليس تصميم توربين أو أنبوب ضغط ولا تحليل عابر حقيقي.</p>
+<div class="eq" tabindex="0"><code>hf=f(L/D)V²/2g · H_net=H_gross−hf−K·V²/2g · P=ρgQH_net·η · E=P·8760·CF/1000 (GWh/yr, P in MW) · ΔH=a·ΔV/g (Joukowsky; slow-closure reduction simplified/labelled)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inTurbQ">تصريف التوربين Q (m³/s)</span><input id="turbQ" type="number" step="any" value="120" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inGrossH">رأس كلي H_gross (m)</span><input id="grossH" type="number" step="any" value="52" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inEta">كفاءة كلية η (0–1)</span><input id="eta" type="number" step="any" value="0.9" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inCF">عامل سعة CF (0–1)</span><input id="cf" type="number" step="any" value="0.45" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inPenD">قطر أنبوب الضغط D (m)</span><input id="penD" type="number" step="any" value="6" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inPenL">طول أنبوب الضغط L (m)</span><input id="penL" type="number" step="any" value="300" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inFricF">معامل احتكاك f (–)</span><input id="fricF" type="number" step="any" value="0.012" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inMinorK">فقد موضعي K (–)</span><input id="minorK" type="number" step="any" value="1.5" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inWaveA">سرعة موجة a (m/s)</span><input id="waveA" type="number" step="any" value="1000" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inCloseT">زمن إغلاق البوابة (s)</span><input id="closeT" type="number" step="any" value="10" aria-describedby="err7"></label>
+</div>
+<div class="res" id="res7"></div><div class="err" id="err7" role="alert"></div><div class="status alert" id="warn7" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart7">القدرة مقابل التصريف (MW)</h3><canvas id="chartPower" role="img" aria-label="رسم القدرة مقابل التصريف"></canvas></div></div>
+</section>
+
+<section class="card" id="m8">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14v17H5zM9 9l2 2 4-4M9 15h6"/></svg><span data-i18n="m8Title">٨ · ترسيب وخلوص وقائمة فحص سلامة تعليمية</span></h2>
+<p class="note" data-i18n="m8Note">كفاءة احتجاز Brune مبسّطة موسومة كدالة لوجستية في log₁₀(سعة/وارد سنوي) وعمر خزان حتى امتلاء السعة المدخلة، وخلوص freeboard بإعداد رياح وموجة SMB مبسّطة موسومة وصعود تقريبي، وقائمة فحص شفافة النقاط بأوزان معلنة — ليست تقييم سلامة رسمياً ولا بديلاً عن فحص مهندس سدود أو جهة تنظيمية.</p>
+<div class="eq" tabindex="0"><code>TE≈100/(1+10^(−(log₁₀(C/I)+2.2)·0.9))% (Brune simplified/labelled) · life=C/V_dep · setup=ρ_air·Cd·U²·F/(ρg·d) · Hs SMB simplified/labelled · freeboard_req=setup+1.5Hs+safety</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inCapMm3">سعة الخزان C (Mm³)</span><input id="capMm3" type="number" step="any" value="450" aria-describedby="err8"></label>
+<label class="f"><span data-i18n="inAnnualIn">وارد سنوي I (Mm³/yr)</span><input id="annualIn" type="number" step="any" value="3500" aria-describedby="err8"></label>
+<label class="f"><span data-i18n="inSedMass">رواسب واردة (t/yr)</span><input id="sedMass" type="number" step="any" value="2000000" aria-describedby="err8"></label>
+<label class="f"><span data-i18n="inSedDens">كثافة رواسب مترسبة (t/m³)</span><input id="sedDens" type="number" step="any" value="1.2" aria-describedby="err8"></label>
+<label class="f"><span data-i18n="inFetch">امتداد رياح fetch (km)</span><input id="fetchKm" type="number" step="any" value="8" aria-describedby="err8"></label>
+<label class="f"><span data-i18n="inWindU">سرعة رياح تصميمية U (m/s)</span><input id="windU" type="number" step="any" value="25" aria-describedby="err8"></label>
+<label class="f"><span data-i18n="inResDepth">عمق ماء متوسط للإعداد (m)</span><input id="resDepth" type="number" step="any" value="40" aria-describedby="err8"></label>
+<label class="f"><span data-i18n="inSafetyFb">هامش أمان خلوص إضافي (m)</span><input id="safetyFb" type="number" step="any" value="0.5" aria-describedby="err8"></label>
+<label class="f"><span data-i18n="inAvailFb">خلوص متاح قمة−أقصى منسوب (m)</span><input id="availFb" type="number" step="any" value="3.5" aria-describedby="err8"></label>
+</div>
+<h3 id="chkTitleH" data-i18n="chkTitle">قائمة فحص تعليمية (أوزان معلنة، ليست تقييماً رسمياً)</h3>
+<div class="grid" id="chkGrid" role="group" aria-labelledby="chkTitleH">
+<label class="chk"><input type="checkbox" id="chk1"><span data-i18n="chk1">فحص بصري موثّق للقمة والمنحدرات هذا العام (وزن 3)</span></label>
+<label class="chk"><input type="checkbox" id="chk2"><span data-i18n="chk2">بوابات مفيض مجرّبة تشغيلياً مؤخراً (وزن 3)</span></label>
+<label class="chk"><input type="checkbox" id="chk3"><span data-i18n="chk3">أجهزة قياس ضغط مسامي/تسرب مقروءة ومقارنة بالأساس (وزن 2)</span></label>
+<label class="chk"><input type="checkbox" id="chk4"><span data-i18n="chk4">خطة عمل طوارئ EAP محدّثة ومتمرَّن عليها (وزن 2)</span></label>
+<label class="chk"><input type="checkbox" id="chk5"><span data-i18n="chk5">لا شقوق/هبوط/تسرب عكر جديد ملحوظ (وزن 2)</span></label>
+<label class="chk"><input type="checkbox" id="chk6"><span data-i18n="chk6">مجرى المفيض والحوض خاليان من عوائق (وزن 2)</span></label>
+<label class="chk"><input type="checkbox" id="chk7"><span data-i18n="chk7">سجلات مناسيب وتشغيل محفوظة (وزن 1)</span></label>
+<label class="chk"><input type="checkbox" id="chk8"><span data-i18n="chk8">اتصالات إنذار مبكر للمصب مجرّبة (وزن 1)</span></label>
+</div>
+<div class="res" id="res8"></div><div class="err" id="err8" role="alert"></div><div class="status alert" id="warn8" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart8">السعة المتبقية مقابل الزمن (Mm³)</h3><canvas id="chartSed" role="img" aria-label="رسم السعة المتبقية"></canvas></div></div>
+</section>
+
+<section class="card" id="m9">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M9 10v9M15 10v9"/></svg><span data-i18n="m9Title">٩ · استيراد CSV صارم: وارد/خارج/منسوب</span></h2>
+<p class="note" data-i18n="m9Note">الصق بيانات بالشكل الدقيق: الترويسة hour,inflow_m3s,outflow_m3s,level_m ثم صفوف بساعة صحيحة متزايدة بصرامة، وارد/خارج ≥0، ومنسوب منتهٍ. تحليل صارم: تُجمع كل الأخطاء بأرقام الأسطر، وأي خطأ يمسح النتائج كلياً بلا إصلاح صامت أو جزئي. ذروات وتوهين وتأخر وتوازن حجم متبقٍّ وتغير تخزين بمساحة مدخلة وانحدار منسوب–تخزين تراكمي. العيّنة المحمّلة عند الفتح اصطناعية موسومة (٢٥ صفاً ساعياً 0–24)، ليست بيانات سد حقيقي.</p>
+<div class="eq" tabindex="0"><code>hour,inflow_m3s,outflow_m3s,level_m · V=∫Q dt (trapezoid) · residual=V_in−V_out · ΔS=A·Δlevel · level~cumulative storage regression</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inCsvArea">مساحة سطح لتحويل المنسوب (km²)</span><input id="csvArea" type="number" step="any" value="12" aria-describedby="err9"></label>
+</div>
+<p class="status" id="csvOrigin" role="status"></p>
+<label class="f" style="margin-top:12px"><span data-i18n="csvTextLabel">نص CSV</span><textarea id="csvText" spellcheck="false" aria-describedby="err9"></textarea></label>
+<div class="rowbtns">
+<button class="btn" id="csvAnalyse" type="button" data-i18n="csvAnalyse">تحليل CSV</button>
+<button class="btn ghost" id="csvSample" type="button" data-i18n="csvSample">تحميل العيّنة الاصطناعية الموسومة</button>
+<button class="btn ghost" id="csvDownload" type="button" data-i18n="csvDownload">تنزيل العيّنة الاصطناعية الموسومة CSV</button>
+<button class="btn ghost" id="csvFileBtn" type="button" data-i18n="csvFileLabel">استيراد ملف CSV</button>
+<input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+</div>
+<div class="res" id="res9"></div><div class="err" id="err9" role="alert"></div><div class="status alert" id="warn9" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart9">وارد وخارج CSV عبر الساعة (m³/s) — العيّنة اصطناعية موسومة</h3><canvas id="chartCsv" role="img" aria-label="رسم وارد وخارج CSV"></canvas></div></div>
+</section>
+
+<section class="card" id="howto">
+<h2><span data-i18n="howTitle">طريقة الاستخدام</span></h2>
+<ol>
+<li data-i18n="how1">ابدأ من لوحة التحكم: ١٤ مؤشراً حياً من الأقسام التسعة — لاحظ FS الانزلاق واللامركزية ضمن الثلث الأوسط بالقيم الافتراضية.</li>
+<li data-i18n="how2">غيّر عمق المنبع وكفاءة المصرف وkh في القسم ١، ثم منحنى التخزين والطلب والوارد في القسم ٢.</li>
+<li data-i18n="how3">جرّب رأس المفيض وفتحة البوابة في القسم ٣، وذروة الهيدروغراف الاصطناعي وشكله في القسم ٤ لترى التوهين والتأخر.</li>
+<li data-i18n="how4">ارفع ru في القسم ٦ حتى يقترب FS المنحدر من ١، ولاحظ تحذيرات المعقولية في كل قسم.</li>
+<li data-i18n="how5">الصق بياناتك في القسم ٩ ثم اضغط تحليل CSV، أو أبقِ العيّنة الاصطناعية الموسومة، ثم صدّر CSV/JSON من اللوحة (التصدير محجوب أثناء أي مدخل غير صالح).</li>
+<li data-i18n="how6">اسأل صابونة AI (الكرة الحمراء) عن أي مؤشر أو قسم — أسئلة المختبر تُجاب محلياً من بياناتك الحية، والعامة عبر خدمة صابونة.</li>
+</ol>
+<h3 data-i18n="refsTitle">المراجع وحدود النموذج</h3>
+<p class="note" data-i18n="refsNote">مراجع تعليمية فقط: USBR Design of Gravity Dams وDesign of Small Dams، وICOLD نشرات سلامة السدود، وChow Open-Channel Hydraulics، وTerzaghi ميكانيكا تربة. هذا المختبر لا يطبّق أيّاً منها كاملاً ولا يفحص مطابقة لها. التفاصيل والحدود في docs/MODEL_NOTES.md بالمستودع.</p>
+</section>
+</main>
+<footer>
+<p><strong data-i18n="credit">المطور مرتضى / Developer Mortada</strong> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 67</p>
+<p><span data-i18n="contact">تواصل:</span> Instagram <a href="https://instagram.com/hd34" target="_blank" rel="noopener">@hd34</a> · <a href="tel:+17633422732" dir="ltr">+17633422732</a> · <a href="tel:+447576061496" dir="ltr">+447576061496</a></p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" target="_blank" rel="noopener" data-i18n="labsPlatform">منصة المختبرات الموحدة</a> · <a href="https://murtaza-omr.github.io/" target="_blank" rel="noopener" data-i18n="mortadaPlatform">منصة المطور مرتضى</a> · <a href="https://murtaza-omr.github.io/lab-dam-reservoir-spillway-engineering/" target="_blank" rel="noopener">LAB 67</a></p>
+<p data-i18n="footNote">تعليمي فقط — ليس تصميم سد ولا تقييم سلامة رسمي ولا بديلاً عن مهندس مرخّص أو جهة تنظيمية.</p>
+</footer>
+</div>
+<button class="sab-fab" id="sabFab" type="button" aria-label="فتح صابونة AI" aria-haspopup="dialog" aria-expanded="false"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div class="sab-panel" id="sabPanel" role="dialog" aria-modal="false" aria-labelledby="sabTitle">
+<div class="sab-head"><div class="ball" aria-hidden="true"><i></i><i></i></div><h3 id="sabTitle">صابونة AI</h3><button class="sab-close" id="sabClose" type="button" aria-label="إغلاق صابونة AI">✕</button></div>
+<div class="sab-msgs" id="sabMsgs" aria-live="polite"></div>
+<div class="chips" id="sabChips"></div>
+<form class="sab-form" id="sabForm"><input id="sabInput" type="text" autocomplete="off" placeholder="اسأل عن المختبر…" aria-label="سؤال لصابونة AI"><button class="btn" type="submit" data-i18n="sabSend">إرسال</button></form>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="ar";
+const L=(ar,en)=>lang==="ar"?ar:en;
+const EN={skip:"Skip to dashboard",navDash:"Dashboard",nav1:"Dam stability",nav2:"Reservoir & storage",nav3:"Spillway & gates",nav4:"Flood routing",nav5:"Seepage & uplift",nav6:"Embankment dam",nav7:"Hydropower",nav8:"Sediment & safety",nav9:"CSV",howTitle:"How to use",
+title:"LAB 67 — Dam, Reservoir & Spillway Engineering Lab",subtitle:"Interactive university lab: gravity-dam stability per metre, reservoir area–elevation storage, ogee spillway and gates with hydraulic jump, level-pool flood routing by Modified Puls, seepage/uplift/piping, embankment slope/filter/consolidation, hydropower and water hammer, sedimentation/freeboard/educational checklist, and strict CSV analysis — all computed live in your browser.",
+credit:"المطور مرتضى / Developer Mortada",badge1:"Real in-browser calculations",badge2:"Simplified models explicitly labelled",badge3:"Synthetic samples labelled",badge4:"Arabic RTL / English LTR",
+disclaimer:"Educational only: this lab is not dam design, not an official dam-safety assessment, not a code-compliance check, and not a substitute for a licensed dam engineer or a regulator. Every model is simplified and labelled in its section with its limits; do not use it for real design, operation, safety or evacuation decisions.",
+dashTitle:"Live dashboard — 14 KPIs",dashNote:"Every KPI is computed live from your current inputs in the nine sections. Change any value and the dashboard and charts update at once; an invalid input shows — instead of a stale result.",
+chartDash1:"Reservoir storage vs depth (Mm³)",chartDash2:"Labelled synthetic inflow/outflow hydrograph — flood routing (m³/s)",chartDash3:"Uplift pressure under the base (kPa)",expCsv:"Export results CSV",expJson:"Export JSON",logTitle:"Event log",
+m1Title:"1 · Concrete gravity-dam stability (per metre run)",m1Note:"2D section per metre: vertical upstream face, crest width a, base B; trapezoidal weight, upstream/downstream hydrostatic forces, uplift as a piecewise-linear distribution cut at a drain of input effectiveness E (drain pressure = tailwater pressure + (1−E) of the gap to the linear value), and labelled pseudo-static seismic kh with simplified labelled Westergaard hydrodynamic pressure. Resultant, eccentricity, base pressures, sliding/overturning FS and the middle-third check. Simplified educational model: no cracking, foundation interaction, dynamic analysis or internal stress check — not dam design, not a safety assessment.",chart1:"Uplift pressure under the base (kPa) and resultant position",
+inDamH:"Dam height H (m)",inCrestW:"Crest width a (m)",inBaseW:"Base width B (m)",inGammaC:"Concrete unit weight γc (kN/m³)",inH1:"Upstream water depth H₁ (m)",inH2:"Downstream water depth H₂ (m)",inDrainX:"Drain position from heel (m)",inDrainE:"Drain effectiveness E (0–1)",inMu:"Friction coefficient μ (–)",inCoh:"Base cohesion c (kPa)",inKh:"Pseudo-static seismic kh (–), labelled",
+m2Title:"2 · Reservoir & storage: area–elevation curve",m2Note:"Surface area A(z)=A₀(z/H)^m at depth z above the bottom, A₀ being the full-supply-level (FSL) area at depth H, volume its analytic integral. Dead storage to dead depth, live between dead and FSL, flood between FSL and maximum level. Evaporation on the FSL area, seepage, demand and mean inflow: days of supply from live storage at positive net draft only, and a labelled simplified yield = inflow − losses + live/(input drought duration) — not operation simulation, not a reliability yield study.",chart2:"Cumulative storage vs depth (Mm³)",
+inArea0:"FSL area A₀ (km²)",inDepthH:"FSL depth above bottom H (m)",inExpM:"Curve exponent m (–)",inDeadZ:"Dead-storage depth (m)",inMaxZ:"Maximum flood depth (m)",inEvap:"Evaporation (mm/day)",inSeep:"Seepage (m³/s)",inDemand:"Demand (m³/s)",inInflow:"Mean inflow (m³/s)",inDrought:"Drought duration for simplified yield (day)",
+m3Title:"3 · Spillway, gates & hydraulic jump",m3Note:"Ogee spillway Q=C·Le·H^1.5 with effective length Le after pier/abutment contraction (Le=L−2(nKp+Ka)H), gate orifice Q=Cd·b·e·√(2gHg), Froude number and sequent depth of the hydraulic jump, labelled simplified basin length Lb≈6.1y₂, and a labelled simplified cavitation index σ=(h_atm−h_vap)/(V²/2g) for educational screening only — not spillway design, not a cavitation check, not CFD.",chart3:"Spillway discharge vs head (m³/s)",
+inCrestL:"Spillway crest length L (m)",inCoefC:"Discharge coefficient C (m^0.5/s)",inHeadH:"Head over crest H (m)",inPiers:"Number of piers n (–)",inKp:"Pier contraction Kp (–)",inKa:"Abutment contraction Ka (–)",inGateB:"Gate width b (m)",inGateE:"Gate opening e (m)",inGateCd:"Gate coefficient Cd (–)",inGateHg:"Head to opening centre Hg (m)",inChuteW:"Chute/basin width (m)",inY1:"Depth at toe y₁ (m)",inChuteV:"Chute velocity for cavitation screen (m/s)",
+m4Title:"4 · Level-pool flood routing — Modified Puls",m4Note:"Step-by-step routing of a labelled synthetic inflow hydrograph (triangular or gamma with input parameters) on an input base flow: storage from this section's own area–elevation curve, outflow = base + C·L·(z−z_crest)^1.5 above the crest, Modified Puls solved by bisection each step. Peak outflow, attenuation, lag and maximum level. Labelled level-pool assumption — not dynamic wave routing, not flood forecasting.",chart4:"Inflow and outflow vs time (m³/s) — labelled synthetic",
+inShape:"Labelled synthetic hydrograph shape",optTri:"Triangular",optGamma:"Gamma",inPeakQ:"Total inflow peak (m³/s)",inTp:"Time to peak tp (h)",inTb:"Triangle base / simulation duration (h)",inGammaK:"Gamma shape k (–)",inBaseQ:"Base flow (m³/s)",inRouteArea:"Routing FSL area (km²)",inRouteM:"Routing curve exponent m (–)",inCrestZ:"Spillway crest depth z_crest (m)",inRouteC:"Routing spillway coefficient C",inRouteL:"Routing spillway length L (m)",inDt:"Time step Δt (h)",
+m5Title:"5 · Seepage & uplift: Darcy, flow net, piping",m5Note:"Flow-net seepage q=k·H·Nf/Nd per metre and total over an input dam length, exit gradient from the last-field head drop over an input last-field length, critical gradient ic=(Gs−1)/(1+e), piping FS=ic/i_exit, Darcy/pore velocity and travel time, and uplift distribution with a drain using the section-1 model. Educational flow net with input counts — not finite-element analysis, not a real seepage assessment.",chart5:"Uplift pressure with and without drain (kPa)",
+inPermK:"Permeability k (m/s)",inHeadDiff:"Head difference H (m)",inNf:"Flow channels Nf (–)",inNd:"Equipotential drops Nd (–)",inDamLen:"Dam crest length (m)",inLastField:"Last field length at exit (m)",inGs:"Specific gravity Gs (–)",inVoidE:"Void ratio e (–)",inSeepBase:"Seepage path base width B (m)",inSeepH1:"Uplift upstream depth H₁ (m)",inSeepH2:"Uplift downstream depth H₂ (m)",inSeepDrainX:"Drain position from heel (m)",inSeepDrainE:"Drain effectiveness E (0–1)",
+m6Title:"6 · Embankment dam: slope, filter, consolidation settlement",m6Note:"Infinite-slope stability with a labelled pore-pressure ratio ru (u=ru·γz), classic Terzaghi filter criteria (retention D15f/d85b≤5, permeability D15f/d15b≥4), and 1D Terzaghi consolidation settlement with a labelled approximate time factor U(Tv). Simplified educational models — not slip-surface stability analysis, not filter design, not field settlement prediction.",chart6:"Slope FS vs ru",
+inBeta:"Slope angle β (°)",inSlipZ:"Slip-surface depth z (m)",inGammaS:"Soil unit weight γ (kN/m³)",inCohP:"Effective cohesion c′ (kPa)",inPhiP:"Friction angle φ′ (°)",inRu:"Pore-pressure ratio ru (–), labelled",inD15f:"Filter D15f (mm)",inD85b:"Base d85b (mm)",inD15b:"Base d15b (mm)",inLayerH:"Consolidating layer H₀ (m)",inE0:"Initial void ratio e₀ (–)",inCc:"Compression index Cc (–)",inSig0:"Initial effective stress σ₀′ (kPa)",inDSig:"Stress increase Δσ (kPa)",inCv:"Consolidation coefficient cv (m²/yr)",inDrainage:"Layer drainage",optDouble:"Double",optSingle:"Single",inConsT:"Consolidation time t (yr)",
+m7Title:"7 · Hydropower, outlet works & water hammer",m7Note:"Power P=ρgQHη at net head after Darcy–Weisbach friction and minor losses in a penstock, annual energy at an input capacity factor, and Joukowsky water hammer ΔH=aΔV/g with a labelled simplified reduction for closure slower than the critical wave time 2L/a. Educational only — not turbine or penstock design, not a real transient analysis.",chart7:"Power vs discharge (MW)",
+inTurbQ:"Turbine discharge Q (m³/s)",inGrossH:"Gross head H_gross (m)",inEta:"Overall efficiency η (0–1)",inCF:"Capacity factor CF (0–1)",inPenD:"Penstock diameter D (m)",inPenL:"Penstock length L (m)",inFricF:"Friction factor f (–)",inMinorK:"Minor-loss K (–)",inWaveA:"Wave speed a (m/s)",inCloseT:"Gate closure time (s)",
+m8Title:"8 · Sedimentation, freeboard & educational safety checklist",m8Note:"Labelled simplified Brune trap efficiency as a logistic in log₁₀(capacity/annual inflow) and reservoir life to fill the input capacity, freeboard from labelled simplified wind setup and SMB wave with approximate runup, and a transparent weighted checklist — not an official safety assessment, not a substitute for inspection by a dam engineer or regulator.",chart8:"Remaining capacity vs time (Mm³)",
+inCapMm3:"Reservoir capacity C (Mm³)",inAnnualIn:"Annual inflow I (Mm³/yr)",inSedMass:"Sediment inflow (t/yr)",inSedDens:"Deposited sediment density (t/m³)",inFetch:"Wind fetch (km)",inWindU:"Design wind speed U (m/s)",inResDepth:"Mean water depth for setup (m)",inSafetyFb:"Extra freeboard safety margin (m)",inAvailFb:"Available freeboard crest−max level (m)",
+chkTitle:"Educational checklist (declared weights, not an official assessment)",
+chk1:"Documented visual inspection of crest and slopes this year (weight 3)",chk2:"Spillway gates operationally tested recently (weight 3)",chk3:"Piezometer/seepage instruments read and compared with baseline (weight 2)",chk4:"Emergency action plan (EAP) updated and exercised (weight 2)",chk5:"No new cracking/settlement/turbid seepage observed (weight 2)",chk6:"Spillway chute and basin clear of obstructions (weight 2)",chk7:"Level and operation records kept (weight 1)",chk8:"Downstream early-warning communications tested (weight 1)",
+m9Title:"9 · Strict CSV import: inflow/outflow/level",m9Note:"Paste data in the exact form: header hour,inflow_m3s,outflow_m3s,level_m then rows with strictly increasing integer hour, inflow/outflow ≥0, finite level. Strict analysis: all errors are collected with line numbers, and any error clears results completely with no silent or partial fixes. Peaks, attenuation, lag, volume-balance residual, storage change at an input area, and level vs cumulative-storage regression. The sample loaded at open is labelled synthetic (25 hourly rows, hours 0–24), not real dam data.",chart9:"CSV inflow and outflow vs hour (m³/s) — sample is labelled synthetic",
+inCsvArea:"Surface area for level conversion (km²)",csvTextLabel:"CSV text",csvAnalyse:"Analyse CSV",csvSample:"Load labelled synthetic sample",csvDownload:"Download labelled synthetic sample CSV",csvFileLabel:"Import CSV file",
+how1:"Start at the dashboard: 14 live KPIs from the nine sections — note the sliding FS and eccentricity inside the middle third at defaults.",how2:"Change upstream depth, drain effectiveness and kh in section 1, then the storage curve, demand and inflow in section 2.",how3:"Try spillway head and gate opening in section 3, and the synthetic hydrograph peak and shape in section 4 to see attenuation and lag.",how4:"Raise ru in section 6 until slope FS approaches 1, and watch the plausibility warnings in every section.",how5:"Paste your data in section 9 then press Analyse CSV, or keep the labelled synthetic sample, then export CSV/JSON from the dashboard (export is blocked while any input is invalid).",how6:"Ask Sabouna AI (the red ball) about any KPI or section — lab questions are answered locally from your live data, general questions via the Sabouna service.",
+refsTitle:"References & model limits",refsNote:"Educational references only: USBR Design of Gravity Dams and Design of Small Dams, ICOLD dam-safety bulletins, Chow Open-Channel Hydraulics, Terzaghi soil mechanics. This lab implements none of them in full and checks no compliance with them. Detail and limits in docs/MODEL_NOTES.md in the repository.",
+contact:"Contact:",labsPlatform:"Unified labs platform",mortadaPlatform:"Mortada Platform",footNote:"Educational only — not dam design, not an official safety assessment, not a substitute for a licensed engineer or a regulator.",sabSend:"Send"};
+const AR={};
+document.querySelectorAll("[data-i18n]").forEach(el=>{AR[el.dataset.i18n]=el.textContent;});
+function fmt(v,d){if(v===null||v===undefined||!Number.isFinite(v))return"—";if(Math.abs(v)<0.0005)v=0;const a=Math.abs(v);if(a!==0&&(a<0.001||a>=1e7))return v.toExponential(3);return v.toLocaleString("en-US",{minimumFractionDigits:d===undefined?2:d,maximumFractionDigits:d===undefined?2:d});}
+const SPECS={
+damH:[2,300,"ارتفاع السد","dam height",1],crestW:[0.5,60,"عرض القمة","crest width",1],baseW:[2,400,"عرض القاعدة","base width",1],gammaC:[15,32,"γc","gamma c",1],h1:[0,320,"H₁","H1",1],h2:[0,320,"H₂","H2",1],drainX:[0,400,"موضع المصرف","drain position",1],drainE:[0,1,"كفاءة المصرف","drain effectiveness",1],mu:[0,2,"μ","mu",1],coh:[0,5000,"c","cohesion",1],kh:[0,0.6,"kh","kh",1],
+area0:[0.01,5000,"A₀","A0",2],depthH:[1,400,"عمق FSL","FSL depth",2],expM:[0,5,"m","exponent m",2],deadZ:[0,400,"عمق الميت","dead depth",2],maxZ:[0,450,"عمق أقصى منسوب","max depth",2],evap:[0,30,"التبخر","evaporation",2],seep:[0,1000,"التسرب","seepage",2],demand:[0,10000,"الطلب","demand",2],inflow:[0,10000,"الوارد","inflow",2],drought:[1,3650,"مدة الجفاف","drought duration",2],
+crestL:[1,2000,"طول القمة L","crest length L",3],coefC:[0.5,3,"C","coefficient C",3],headH:[0,30,"الرأس H","head H",3],piers:[0,100,"n","piers n",3],kp:[0,0.5,"Kp","Kp",3],ka:[0,0.5,"Ka","Ka",3],gateB:[0.1,100,"b","gate width b",3],gateE:[0,30,"e","gate opening e",3],gateCd:[0.05,1,"Cd","Cd",3],gateHg:[0,300,"Hg","Hg",3],chuteW:[1,2000,"عرض المجرى","chute width",3],y1:[0.01,30,"y₁","y1",3],chuteV:[0,60,"سرعة المجرى","chute velocity",3],
+peakQ:[1,200000,"ذروة واردة","inflow peak",4],tp:[0.1,500,"tp","tp",4],tb:[1,2000,"المدة","duration",4],gammaK:[1.01,30,"k غاما","gamma k",4],baseQ:[0,10000,"تصريف قاعدة","base flow",4],routeArea:[0.01,5000,"مساحة التوجيه","routing area",4],routeM:[0,5,"m التوجيه","routing m",4],crestZ:[1,400,"z_crest","crest depth",4],routeC:[0.5,3,"C التوجيه","routing C",4],routeL:[1,2000,"L التوجيه","routing L",4],dt:[0.05,24,"Δt","dt",4],
+permK:[1e-12,0.1,"k","permeability k",5],headDiff:[0,400,"فرق الرأس","head difference",5],nf:[0.1,100,"Nf","Nf",5],nd:[1,500,"Nd","Nd",5],damLen:[1,20000,"طول السد","dam length",5],lastField:[0.05,200,"طول آخر حقل","last field length",5],gs:[1.5,3.5,"Gs","Gs",5],voidE:[0.05,3,"e","void ratio e",5],seepBase:[1,1000,"B التسرب","seepage base B",5],seepH1:[0,400,"H₁ الرفع","uplift H1",5],seepH2:[0,400,"H₂ الرفع","uplift H2",5],seepDrainX:[0,1000,"مصرف الرفع","uplift drain position",5],seepDrainE:[0,1,"E الرفع","uplift drain E",5],
+beta:[1,80,"β","beta",6],slipZ:[0.1,100,"z","slip depth z",6],gammaS:[5,30,"γ التربة","soil gamma",6],cohP:[0,1000,"c′","c prime",6],phiP:[0,60,"φ′","phi prime",6],ru:[0,1,"ru","ru",6],d15f:[0.001,1000,"D15f","D15f",6],d85b:[0.001,1000,"d85b","d85b",6],d15b:[0.0005,1000,"d15b","d15b",6],layerH:[0.1,200,"H₀","layer H0",6],e0:[0.05,5,"e₀","e0",6],cc:[0.001,2,"Cc","Cc",6],sig0:[0.1,5000,"σ₀′","sigma0",6],dSig:[0,5000,"Δσ","delta sigma",6],cv:[0.001,1000,"cv","cv",6],consT:[0,200,"t الانضغاط","consolidation t",6],
+turbQ:[0,10000,"Q التوربين","turbine Q",7],grossH:[0,1000,"H_gross","gross head",7],eta:[0.01,1,"η","eta",7],cf:[0,1,"CF","capacity factor",7],penD:[0.1,30,"D الأنبوب","penstock D",7],penL:[1,50000,"L الأنبوب","penstock L",7],fricF:[0,0.2,"f","friction f",7],minorK:[0,50,"K","minor K",7],waveA:[100,2000,"a الموجة","wave speed a",7],closeT:[0.01,3600,"زمن الإغلاق","closure time",7],
+capMm3:[0.01,1000000,"C السعة","capacity C",8],annualIn:[0.01,1000000,"I الوارد السنوي","annual inflow I",8],sedMass:[0,1e10,"الرواسب","sediment mass",8],sedDens:[0.3,3,"كثافة الرواسب","sediment density",8],fetchKm:[0.01,1000,"fetch","fetch",8],windU:[0,80,"U الرياح","wind U",8],resDepth:[0.1,400,"عمق الإعداد","setup depth",8],safetyFb:[0,20,"هامش الخلوص","freeboard safety",8],availFb:[-20,100,"الخلوص المتاح","available freeboard",8],
+csvArea:[0.001,10000,"مساحة CSV","CSV area",9]};
+const SEC_IDS={1:["damH","crestW","baseW","gammaC","h1","h2","drainX","drainE","mu","coh","kh"],
+2:["area0","depthH","expM","deadZ","maxZ","evap","seep","demand","inflow","drought"],
+3:["crestL","coefC","headH","piers","kp","ka","gateB","gateE","gateCd","gateHg","chuteW","y1","chuteV"],
+4:["peakQ","tp","tb","gammaK","baseQ","routeArea","routeM","crestZ","routeC","routeL","dt"],
+5:["permK","headDiff","nf","nd","damLen","lastField","gs","voidE","seepBase","seepH1","seepH2","seepDrainX","seepDrainE"],
+6:["beta","slipZ","gammaS","cohP","phiP","ru","d15f","d85b","d15b","layerH","e0","cc","sig0","dSig","cv","consT"],
+7:["turbQ","grossH","eta","cf","penD","penL","fricF","minorK","waveA","closeT"],
+8:["capMm3","annualIn","sedMass","sedDens","fetchKm","windU","resDepth","safetyFb","availFb"],
+9:["csvArea"]};
+function readSec(sec){
+ const vals={},errs=[];
+ for(const id of SEC_IDS[sec]){
+  const el=$(id),raw=el.value.trim(),spec=SPECS[id];
+  const v=raw===""?NaN:Number(raw);
+  if(!Number.isFinite(v)||v<spec[0]||v>spec[1]){
+   el.setAttribute("aria-invalid","true");
+   errs.push(L(spec[2]+" يجب أن يكون رقماً منتهياً بين "+spec[0]+" و"+spec[1],spec[3]+" must be a finite number between "+spec[0]+" and "+spec[1]));
+  }else{el.removeAttribute("aria-invalid");vals[id]=v;}
+ }
+ return{vals,errs};
+}
+function showSec(sec,outs,errs){
+ const res=$("res"+sec),err=$("err"+sec);
+ if(errs&&errs.length){
+  res.innerHTML='<div class="out"><div class="k">'+L("غير صالح — لا نتائج","Invalid — no results")+'</div><div class="v">—</div></div>';
+  err.textContent=errs.join("\n");err.classList.add("show");return;
+ }
+ err.textContent="";err.classList.remove("show");
+ res.innerHTML=outs.map(o=>'<div class="out"><div class="k">'+o[0]+'</div><div class="v">'+o[1]+'</div><div class="u">'+(o[2]||"")+'</div></div>').join("");
+}
+function markInvalid(ids){ids.forEach(id=>{const el=$(id);if(el)el.setAttribute("aria-invalid","true");});}
+const state={s1:null,s2:null,s3:null,s4:null,s5:null,s6:null,s7:null,s8:null,s9:null};
+const GW=9.81,G=9.81;
+function upliftCalc(B,H1,H2,xd,E){
+ const ph=GW*H1,pt=GW*H2;
+ const plin=ph+(pt-ph)*(B>0?xd/B:0);
+ const pd=pt+(1-E)*(plin-pt);
+ function seg(x0,x1,p0,p1){const F=(p0+p1)/2*(x1-x0);const M=(x1-x0)*(p0*(2*x0+x1)+p1*(x0+2*x1))/6;return[F,M];}
+ const s1=seg(0,xd,ph,pd),s2=seg(xd,B,pd,pt);
+ const U=s1[0]+s2[0],xU=U>0?(s1[1]+s2[1])/U:B/2;
+ return{ph,pt,pd,U,xU,pts:[[0,ph],[xd,pd],[B,pt]]};
+}
+function storeVolMm3(A0km2,H,m,z){return A0km2*H/(m+1)*Math.pow(Math.max(z,0)/H,m+1);}
+function computeAll(){
+ /* 1 gravity dam */
+ let r=readSec(1);const errs1=r.errs.slice();let warn1="";
+ if(!errs1.length){const v=r.vals;
+  if(v.crestW>=v.baseW){markInvalid(["crestW","baseW"]);errs1.push(L("عرض القمة يجب أن يكون أصغر من عرض القاعدة في هذا المقطع","Crest width must be smaller than base width in this section"))}
+  if(v.drainX>=v.baseW){markInvalid(["drainX","baseW"]);errs1.push(L("موضع المصرف يجب أن يكون داخل القاعدة (أصغر من B)","Drain position must lie inside the base (less than B)"))}
+  if(v.h1>v.damH){markInvalid(["h1","damH"]);errs1.push(L("عمق المنبع H₁ أكبر من ارتفاع السد — تجاوز قمة غير ممثّل في هذا النموذج","Upstream depth H₁ exceeds dam height — overtopping is not represented in this model"))}
+  if(v.h2>v.damH){markInvalid(["h2","damH"]);errs1.push(L("عمق المصب H₂ أكبر من ارتفاع السد","Downstream depth H₂ exceeds dam height"))}
+ }
+ if(errs1.length){state.s1=null;showSec(1,null,errs1);}
+ else{const v=r.vals,H=v.damH,a=v.crestW,B=v.baseW;
+  const A=H*(a+B)/2,W=v.gammaC*A;
+  const xbar=(a*H*(a/2)+(B-a)*H/2*(a+(B-a)/3))/A;
+  const ybar=(a*H*(H/2)+(B-a)*H/2*(H/3))/A;
+  const Pu=0.5*GW*v.h1*v.h1,Pd=0.5*GW*v.h2*v.h2;
+  const up=upliftCalc(B,v.h1,v.h2,v.drainX,v.drainE);
+  const V=W-up.U,Pw=0.583*v.kh*GW*v.h1*v.h1,FH=Pu-Pd+v.kh*W+Pw;
+  const Mtoe=W*(B-xbar)-up.U*(B-up.xU)-Pu*v.h1/3+Pd*v.h2/3-v.kh*W*ybar-Pw*0.4*v.h1;
+  const Mres=W*(B-xbar)+Pd*v.h2/3,Mover=up.U*(B-up.xU)+Pu*v.h1/3+v.kh*W*ybar+Pw*0.4*v.h1;
+  let xR=null,e=null,qToe=null,qHeel=null,fsSlide=null,fsOver=null;
+  if(V>0){xR=B-Mtoe/V;e=xR-B/2;qToe=V/B*(1+6*e/B);qHeel=V/B*(1-6*e/B);}
+  if(FH>0)fsSlide=(v.mu*Math.max(V,0)+v.coh*B)/FH;
+  if(Mover>0)fsOver=Mres/Mover;
+  const midThird=e!==null&&Math.abs(e)<=B/6+1e-9;
+  if(V<=0)warn1+=L("تحذير: الرفع يلغي الوزن الفعّال (V≤0) — المحصلة غير معرّفة. ","Warning: uplift cancels effective weight (V≤0) — resultant undefined. ");
+  if(e!==null&&!midThird)warn1+=L("تحذير: المحصلة خارج الثلث الأوسط — شد عند أحد طرفي القاعدة في هذا النموذج الخطي. ","Warning: resultant outside the middle third — tension at one base edge in this linear model. ");
+  if(fsSlide!==null&&fsSlide<1)warn1+=L("تحذير: FS انزلاق أصغر من ١ في هذا النموذج التعليمي. ","Warning: sliding FS below 1 in this educational model. ");
+  if(v.kh>0)warn1+=L("الزلزالي شبه ساكن موسوم مع Westergaard مبسّط — ليس تحليلاً ديناميكياً.","Pseudo-static seismic labelled with simplified Westergaard — not dynamic analysis.");
+  state.s1={vals:v,out:{W,xbar,ybar,Pu,Pd,U:up.U,xU:up.xU,V,FH,Pw,xR,e,qToe,qHeel,fsSlide,fsOver,midThird,pts:up.pts}};
+  showSec(1,[
+   [L("وزن السد W لكل متر","Dam weight W per metre"),fmt(W,1),"kN/m"],
+   [L("قوة منبع Pu","Upstream force Pu"),fmt(Pu,1),"kN/m"],
+   [L("قوة رفع U","Uplift force U"),fmt(up.U,1),"kN/m"],
+   [L("قوة أفقية كلية ΣH","Total horizontal ΣH"),fmt(FH,1),"kN/m"],
+   [L("محصلة عمودية V","Vertical resultant V"),fmt(V,1),"kN/m"],
+   [L("موضع المحصلة من الكعب xR","Resultant from heel xR"),fmt(xR,2),"m"],
+   [L("لامركزية e","Eccentricity e"),fmt(e,2),"m"],
+   [L("ثلث أوسط |e|≤B/6","Middle third |e|≤B/6"),e===null?"—":(midThird?L("نعم","Yes"):L("لا","No")),"B/6="+fmt(B/6,2)+" m"],
+   [L("ضغط قاعدة عند الإصبع","Base pressure at toe"),fmt(qToe,1),"kPa"],
+   [L("ضغط قاعدة عند الكعب","Base pressure at heel"),fmt(qHeel,1),"kPa"],
+   [L("FS انزلاق","Sliding FS"),fmt(fsSlide,3),"–"],
+   [L("FS انقلاب حول الإصبع","Overturning FS about toe"),fmt(fsOver,3),"–"]
+  ]);
+ }
+ $("warn1").textContent=warn1;
+ /* 2 reservoir */
+ r=readSec(2);const errs2=r.errs.slice();let warn2="";
+ if(!errs2.length){const v=r.vals;
+  if(v.deadZ>=v.depthH){markInvalid(["deadZ","depthH"]);errs2.push(L("عمق الميت يجب أن يكون أصغر من عمق FSL","Dead depth must be less than FSL depth"))}
+  if(v.maxZ<v.depthH){markInvalid(["maxZ","depthH"]);errs2.push(L("عمق أقصى منسوب يجب ألا يكون أصغر من عمق FSL","Maximum depth must not be less than FSL depth"))}
+ }
+ if(errs2.length){state.s2=null;showSec(2,null,errs2);}
+ else{const v=r.vals;
+  const vDead=storeVolMm3(v.area0,v.depthH,v.expM,v.deadZ);
+  const vFsl=storeVolMm3(v.area0,v.depthH,v.expM,v.depthH);
+  const vMax=storeVolMm3(v.area0,v.depthH,v.expM,v.maxZ);
+  const live=vFsl-vDead,flood=vMax-vFsl;
+  const evapQ=v.evap*v.area0*1000/86400;
+  const net=v.demand+evapQ+v.seep-v.inflow;
+  const days=net>0?live*1e6/(net*86400):null;
+  const yieldQ=v.inflow-evapQ-v.seep+live*1e6/(v.drought*86400);
+  if(net<=0)warn2+=L("صافي السحب غير موجب — أيام الإمداد غير منتهية في هذا النموذج فتُعرض —. ","Net draft not positive — days of supply unbounded in this model, shown as —. ");
+  warn2+=L("العائد مبسّط موسوم — ليس دراسة موثوقية.","Yield simplified/labelled — not a reliability study.");
+  state.s2={vals:v,out:{vDead,vFsl,vMax,live,flood,evapQ,net,days,yieldQ}};
+  showSec(2,[
+   [L("تخزين ميت","Dead storage"),fmt(vDead,2),"Mm³"],
+   [L("تخزين عند FSL","Storage at FSL"),fmt(vFsl,2),"Mm³"],
+   [L("تخزين حي","Live storage"),fmt(live,2),"Mm³"],
+   [L("تخزين فيضان فوق FSL","Flood storage above FSL"),fmt(flood,2),"Mm³"],
+   [L("خسارة تبخر عند FSL","Evaporation loss at FSL"),fmt(evapQ,3),"m³/s"],
+   [L("صافي سحب","Net draft"),fmt(net,3),"m³/s"],
+   [L("أيام إمداد من الحي","Days of supply from live"),fmt(days,1),L("يوم","day")],
+   [L("عائد مبسّط موسوم","Simplified yield (labelled)"),fmt(yieldQ,2),"m³/s"]
+  ]);
+ }
+ $("warn2").textContent=warn2;
+ /* 3 spillway */
+ r=readSec(3);const errs3=r.errs.slice();let warn3="";
+ if(!errs3.length){const v=r.vals;
+  if(!Number.isInteger(v.piers)){markInvalid(["piers"]);errs3.push(L("عدد الركائز n يجب أن يكون عدداً صحيحاً","Pier count n must be an integer"))}
+  const Le=v.crestL-2*(v.piers*v.kp+v.ka)*v.headH;
+  if(Le<=0){markInvalid(["crestL","headH","piers","kp","ka"]);errs3.push(L("الطول الفعال Le غير موجب — الانكماش يلغي طول القمة","Effective length Le not positive — contraction cancels crest length"))}
+ }
+ if(errs3.length){state.s3=null;showSec(3,null,errs3);}
+ else{const v=r.vals;
+  const Le=v.crestL-2*(v.piers*v.kp+v.ka)*v.headH;
+  const Q=v.coefC*Le*Math.pow(v.headH,1.5);
+  const Qg=v.gateCd*v.gateB*v.gateE*Math.sqrt(2*G*v.gateHg);
+  const q=Q/v.chuteW,V1=q/v.y1,Fr=V1/Math.sqrt(G*v.y1);
+  const y2=v.y1/2*(Math.sqrt(1+8*Fr*Fr)-1);
+  const Lb=6.1*y2;
+  const sigma=v.chuteV>0?(10.3-0.24)/(v.chuteV*v.chuteV/(2*G)):null;
+  if(Fr<1)warn3+=L("تحذير: Fr₁ أصغر من ١ — لا قفزة هيدروليكية في هذا النموذج. ","Warning: Fr₁ below 1 — no hydraulic jump in this model. ");
+  if(sigma!==null&&sigma<0.2)warn3+=L("تحذير فرز تكهف مبسّط موسوم: σ أصغر من 0.2. ","Simplified cavitation screen warning: σ below 0.2. ");
+  warn3+=L("طول الحوض ومؤشر التكهف مبسّطان موسومان للفرز التعليمي فقط.","Basin length and cavitation index simplified/labelled for educational screening only.");
+  state.s3={vals:v,out:{Le,Q,Qg,q,V1,Fr,y2,Lb,sigma}};
+  showSec(3,[
+   [L("طول فعال Le","Effective length Le"),fmt(Le,2),"m"],
+   [L("تصريف مفيض Q","Spillway discharge Q"),fmt(Q,1),"m³/s"],
+   [L("تصريف بوابة واحدة","Single-gate discharge"),fmt(Qg,1),"m³/s"],
+   [L("تصريف وحدة عرض q","Unit discharge q"),fmt(q,2),"m²/s"],
+   [L("سرعة عند القدم V₁","Toe velocity V₁"),fmt(V1,2),"m/s"],
+   [L("عدد فرود Fr₁","Froude number Fr₁"),fmt(Fr,3),"–"],
+   [L("عمق تابع y₂","Sequent depth y₂"),fmt(y2,2),"m"],
+   [L("طول حوض مبسّط موسوم","Basin length (simplified/labelled)"),fmt(Lb,2),"m"],
+   [L("مؤشر تكهف مبسّط موسوم σ","Cavitation index σ (simplified/labelled)"),fmt(sigma,3),"–"]
+  ]);
+ }
+ $("warn3").textContent=warn3;
+ /* 4 routing */
+ r=readSec(4);const errs4=r.errs.slice();let warn4="";
+ const shape=$("shape").value;
+ if(!errs4.length){const v=r.vals;
+  if(v.peakQ<=v.baseQ){markInvalid(["peakQ","baseQ"]);errs4.push(L("الذروة الواردة يجب أن تتجاوز تصريف القاعدة","Inflow peak must exceed base flow"))}
+  if(shape==="tri"&&v.tp>=v.tb){markInvalid(["tp","tb"]);errs4.push(L("زمن الذروة tp يجب أن يكون أصغر من قاعدة المثلث","Time to peak tp must be less than triangle base"))}
+  if(v.dt>=v.tb){markInvalid(["dt","tb"]);errs4.push(L("الخطوة Δt يجب أن تكون أصغر من مدة المحاكاة","Time step Δt must be smaller than the simulation duration"))}
+  if(v.tb/v.dt>5000){markInvalid(["dt","tb"]);errs4.push(L("عدد الخطوات كبير جداً — كبّر Δt أو قصّر المدة","Too many steps — increase Δt or shorten duration"))}
+ }
+ if(errs4.length){state.s4=null;showSec(4,null,errs4);}
+ else{const v=r.vals;
+  const inflowAt=t=>{
+   if(shape==="tri"){
+    if(t<=0||t>=v.tb)return v.baseQ;
+    return v.baseQ+(v.peakQ-v.baseQ)*(t<v.tp?t/v.tp:(v.tb-t)/(v.tb-v.tp));
+   }
+   if(t<=0)return v.baseQ;
+   const x=t/v.tp,k=v.gammaK;
+   return v.baseQ+(v.peakQ-v.baseQ)*Math.pow(x,k-1)*Math.exp(-(k-1)*(x-1));
+  };
+  const S=z=>storeVolMm3(v.routeArea,v.crestZ,v.routeM,z)*1e6;
+  const O=z=>v.baseQ+(z>v.crestZ?v.routeC*v.routeL*Math.pow(z-v.crestZ,1.5):0);
+  const dtS=v.dt*3600,steps=Math.round(v.tb/v.dt);
+  let z=v.crestZ,zMax=z,peakOut=O(z),tPeakOut=0;
+  const series=[[0,inflowAt(0),O(z),z]];
+  for(let i=0;i<steps;i++){
+   const t=i*v.dt,rhs=inflowAt(t)+inflowAt(t+v.dt)+(2*S(z)/dtS-O(z));
+   let lo=0,hi=Math.max(v.crestZ*2,100);
+   while(2*S(hi)/dtS+O(hi)<rhs&&hi<1e8)hi*=2;
+   for(let it=0;it<90;it++){const mid=(lo+hi)/2;if(2*S(mid)/dtS+O(mid)<rhs)lo=mid;else hi=mid;}
+   z=(lo+hi)/2;const o=O(z);
+   if(z>zMax)zMax=z;
+   if(o>peakOut){peakOut=o;tPeakOut=t+v.dt;}
+   series.push([t+v.dt,inflowAt(t+v.dt),o,z]);
+  }
+  const atten=(1-peakOut/v.peakQ)*100,lag=tPeakOut-v.tp;
+  if(peakOut>=v.peakQ)warn4+=L("لا توهين في هذه المعاملات. ","No attenuation with these parameters. ");
+  if(shape==="gamma"&&v.tp>v.tb)warn4+=L("تحذير: ذروة غاما خارج نافذة المحاكاة (tp>المدة). ","Warning: gamma peak lies outside the simulation window (tp>duration). ");
+  if(v.dt>v.tp/2)warn4+=L("تحذير: Δt كبيرة نسبة لزمن الذروة — الذروة قد تُفوَّت، صغّر Δt. ","Warning: Δt is coarse versus time to peak — the peak may be missed, reduce Δt. ");
+  warn4+=L("هيدروغراف وارد اصطناعي موسوم وسطح مستوٍ Level-pool موسوم، والمنسوب الابتدائي عند قمة المفيض تماماً.","Labelled synthetic inflow hydrograph, labelled level-pool assumption, initial level exactly at the spillway crest.");
+  state.s4={vals:Object.assign({shape},v),out:{peakOut,tPeakOut,atten,lag,zMax,rise:zMax-v.crestZ,series}};
+  showSec(4,[
+   [L("ذروة خارجة","Peak outflow"),fmt(peakOut,1),"m³/s"],
+   [L("زمن الذروة الخارجة","Peak outflow time"),fmt(tPeakOut,1),"h"],
+   [L("توهين الذروة","Peak attenuation"),fmt(atten,2),"%"],
+   [L("تأخر الذروة","Peak lag"),fmt(lag,1),"h"],
+   [L("أقصى عمق خزان","Maximum reservoir depth"),fmt(zMax,3),"m"],
+   [L("ارتفاع فوق قمة المفيض","Rise above spillway crest"),fmt(zMax-v.crestZ,3),"m"]
+  ]);
+ }
+ $("warn4").textContent=warn4;
+ /* 5 seepage */
+ r=readSec(5);const errs5=r.errs.slice();let warn5="";
+ if(!errs5.length){const v=r.vals;
+  if(v.seepDrainX>=v.seepBase){markInvalid(["seepDrainX","seepBase"]);errs5.push(L("موضع مصرف الرفع يجب أن يكون داخل القاعدة","Uplift drain position must lie inside the base"))}
+ }
+ if(errs5.length){state.s5=null;showSec(5,null,errs5);}
+ else{const v=r.vals;
+  const q=v.permK*v.headDiff*v.nf/v.nd,qTot=q*v.damLen;
+  const iExit=(v.headDiff/v.nd)/v.lastField;
+  const ic=(v.gs-1)/(1+v.voidE),fsPiping=iExit>0?ic/iExit:null;
+  const n=v.voidE/(1+v.voidE),vDarcy=v.permK*(v.seepBase>0?v.headDiff/v.seepBase:0);
+  const vPore=n>0?vDarcy/n:null,travel=vPore>0?v.seepBase/vPore/86400:null;
+  const up=upliftCalc(v.seepBase,v.seepH1,v.seepH2,v.seepDrainX,v.seepDrainE);
+  const upNo=upliftCalc(v.seepBase,v.seepH1,v.seepH2,v.seepDrainX,0);
+  if(fsPiping!==null&&fsPiping<1.5)warn5+=L("تحذير: FS أنابيب منخفض في هذا النموذج التعليمي. ","Warning: low piping FS in this educational model. ");
+  warn5+=L("شبكة جريان تعليمية بأعداد مدخلة موسومة.","Educational flow net with labelled input counts.");
+  state.s5={vals:v,out:{q,qTot,iExit,ic,fsPiping,n,vDarcy,vPore,travel,U:up.U,UNoDrain:upNo.U,pts:up.pts,ptsNo:upNo.pts}};
+  showSec(5,[
+   [L("تسرب لكل متر q","Seepage per metre q"),fmt(q,6),"m²/s"],
+   [L("تسرب كلي","Total seepage"),fmt(qTot,4),"m³/s"],
+   [L("تدرج خروج i_exit","Exit gradient i_exit"),fmt(iExit,3),"–"],
+   [L("تدرج حرج ic","Critical gradient ic"),fmt(ic,3),"–"],
+   [L("FS أنابيب piping","Piping FS"),fmt(fsPiping,3),"–"],
+   [L("سرعة دارسي","Darcy velocity"),fmt(vDarcy,8),"m/s"],
+   [L("زمن عبور مسامي","Pore travel time"),fmt(travel,1),L("يوم","day")],
+   [L("رفع مع مصرف","Uplift with drain"),fmt(up.U,1),"kN/m"],
+   [L("رفع بلا مصرف","Uplift without drain"),fmt(upNo.U,1),"kN/m"]
+  ]);
+ }
+ $("warn5").textContent=warn5;
+ /* 6 embankment */
+ r=readSec(6);const errs6=r.errs.slice();let warn6="";
+ const drainage=$("drainage").value;
+ if(errs6.length){state.s6=null;showSec(6,null,errs6);}
+ else{const v=r.vals,beta=v.beta*Math.PI/180,phi=v.phiP*Math.PI/180;
+  const u=v.ru*v.gammaS*v.slipZ;
+  const num=v.cohP+(v.gammaS*v.slipZ*Math.cos(beta)**2-u)*Math.tan(phi);
+  const den=v.gammaS*v.slipZ*Math.sin(beta)*Math.cos(beta);
+  const fsSlope=den>0?num/den:null;
+  const ret=v.d15f/v.d85b,perm=v.d15f/v.d15b;
+  const retOk=ret<=5,permOk=perm>=4;
+  const sFinal=v.layerH/(1+v.e0)*v.cc*Math.log10((v.sig0+v.dSig)/v.sig0);
+  const Hdr=drainage==="double"?v.layerH/2:v.layerH;
+  const Tv=v.cv*v.consT/(Hdr*Hdr);
+  const U=Tv<0.2827?Math.sqrt(4*Tv/Math.PI):1-(8/(Math.PI*Math.PI))*Math.exp(-Math.PI*Math.PI*Tv/4);
+  const sT=U*sFinal,t90=0.848*Hdr*Hdr/v.cv;
+  if(v.gammaS*v.slipZ*Math.cos(beta)**2-u<0)warn6+=L("تحذير: إجهاد فعّال سالب (u أكبر من الإجهاد الكلي العمودي) — FS غير فيزيائي عند هذه ru. ","Warning: negative effective stress (u exceeds total normal stress) — FS is non-physical at this ru. ");
+  if(fsSlope!==null&&fsSlope<1)warn6+=L("تحذير: FS منحدر أصغر من ١ في نموذج المنحدر اللانهائي الموسوم. ","Warning: slope FS below 1 in the labelled infinite-slope model. ");
+  if(!retOk)warn6+=L("معيار احتجاز Terzaghi غير محقق (النسبة >5). ","Terzaghi retention criterion not met (ratio >5). ");
+  if(!permOk)warn6+=L("معيار نفاذية Terzaghi غير محقق (النسبة <4). ","Terzaghi permeability criterion not met (ratio <4). ");
+  warn6+=L("ru وعامل زمن U(Tv) تقريبيان موسومان.","ru and U(Tv) time factor approximate/labelled.");
+  state.s6={vals:Object.assign({drainage},v),out:{u,fsSlope,ret,perm,retOk,permOk,sFinal,Tv,U,sT,t90}};
+  showSec(6,[
+   [L("ضغط مسامي u","Pore pressure u"),fmt(u,1),"kPa"],
+   [L("FS منحدر لانهائي موسوم","Infinite-slope FS (labelled)"),fmt(fsSlope,3),"–"],
+   [L("نسبة احتجاز D15f/d85b","Retention ratio D15f/d85b"),fmt(ret,3),retOk?L("محقق ≤5","met ≤5"):L("غير محقق","not met")],
+   [L("نسبة نفاذية D15f/d15b","Permeability ratio D15f/d15b"),fmt(perm,2),permOk?L("محقق ≥4","met ≥4"):L("غير محقق","not met")],
+   [L("هبوط انضغاط نهائي","Final consolidation settlement"),fmt(sFinal*1000,1),"mm"],
+   [L("عامل زمن Tv","Time factor Tv"),fmt(Tv,4),"–"],
+   [L("درجة انضغاط U تقريبية موسومة","Degree of consolidation U (approx./labelled)"),fmt(U*100,1),"%"],
+   [L("هبوط عند t","Settlement at t"),fmt(sT*1000,1),"mm"],
+   [L("زمن ٩٠٪ انضغاط t90","Time to 90% consolidation t90"),fmt(t90,2),L("سنة","yr")]
+  ]);
+ }
+ $("warn6").textContent=warn6;
+ /* 7 hydropower */
+ r=readSec(7);const errs7=r.errs.slice();let warn7="";
+ if(errs7.length){state.s7=null;showSec(7,null,errs7);}
+ else{const v=r.vals;
+  const A=Math.PI*v.penD*v.penD/4,V=v.turbQ/A;
+  const hf=v.fricF*(v.penL/v.penD)*V*V/(2*G),hm=v.minorK*V*V/(2*G);
+  const hNet=v.grossH-hf-hm;
+  const P=hNet>0?1000*G*v.turbQ*hNet*v.eta/1e6:null;
+  const E=P!==null?P*8760*v.cf/1000:null;
+  const tCrit=2*v.penL/v.waveA;
+  let dH=v.waveA*V/G;
+  if(v.closeT>tCrit)dH*=tCrit/v.closeT;
+  const dP=1000*G*dH/1000;
+  if(hNet<=0)warn7+=L("تحذير: الخسائر تلغي الرأس الكلي — القدرة غير معرّفة. ","Warning: losses cancel gross head — power undefined. ");
+  warn7+=L("تخفيض الإغلاق البطيء للمطرقة مبسّط موسوم.","Slow-closure hammer reduction simplified/labelled.");
+  state.s7={vals:v,out:{A,V,hf,hm,hNet,P,E,tCrit,dH,dP}};
+  showSec(7,[
+   [L("سرعة أنبوب الضغط","Penstock velocity"),fmt(V,3),"m/s"],
+   [L("فقد احتكاك hf","Friction loss hf"),fmt(hf,3),"m"],
+   [L("فقد موضعي","Minor loss"),fmt(hm,3),"m"],
+   [L("رأس صافٍ","Net head"),fmt(hNet,3),"m"],
+   [L("قدرة P","Power P"),fmt(P,2),"MW"],
+   [L("طاقة سنوية","Annual energy"),fmt(E,1),"GWh/yr"],
+   [L("زمن موجة حرج 2L/a","Critical wave time 2L/a"),fmt(tCrit,3),"s"],
+   [L("ارتفاع مطرقة ΔH","Hammer rise ΔH"),fmt(dH,1),"m"],
+   [L("ضغط مطرقة Δp","Hammer pressure Δp"),fmt(dP,1),"kPa"]
+  ]);
+ }
+ $("warn7").textContent=warn7;
+ /* 8 sediment/freeboard/checklist */
+ r=readSec(8);const errs8=r.errs.slice();let warn8="";
+ const chkW=[3,3,2,2,2,2,1,1];
+ const chk=chkW.map((w,i)=>$("chk"+(i+1)).checked);
+ if(errs8.length){state.s8=null;showSec(8,null,errs8);}
+ else{const v=r.vals;
+  const ci=v.capMm3/v.annualIn;
+  const TE=100/(1+Math.pow(10,-(Math.log10(ci)+2.2)*0.9));
+  const dep=v.sedMass/v.sedDens*TE/100;
+  const life=dep>0?v.capMm3*1e6/dep:null;
+  const lossPct=dep/(v.capMm3*1e6)*100;
+  const setup=1.225*0.0015*v.windU*v.windU*(v.fetchKm*1000)/(1000*G*v.resDepth);
+  const Hs=v.windU>0?0.283*(v.windU*v.windU/G)*Math.tanh(0.0125*Math.pow(G*v.fetchKm*1000/(v.windU*v.windU),0.42)):0;
+  const reqFb=setup+1.5*Hs+v.safetyFb,margin=v.availFb-reqFb;
+  const score=chk.reduce((s,c,i)=>s+(c?chkW[i]:0),0),scorePct=score/16*100;
+  if(margin<0)warn8+=L("تحذير: هامش الخلوص سالب في هذا الفرز المبسّط الموسوم. ","Warning: negative freeboard margin in this simplified labelled screen. ");
+  warn8+=L("Brune وSMB مبسّطان موسومان؛ القائمة تعليمية ليست تقييماً رسمياً.","Brune and SMB simplified/labelled; checklist educational, not an official assessment.");
+  state.s8={vals:v,chk,out:{ci,TE,dep,life,lossPct,setup,Hs,reqFb,margin,score,scorePct}};
+  showSec(8,[
+   [L("نسبة سعة/وارد C/I","Capacity/inflow C/I"),fmt(ci,4),"–"],
+   [L("كفاءة احتجاز Brune مبسّطة موسومة","Brune trap efficiency (simplified/labelled)"),fmt(TE,1),"%"],
+   [L("رواسب مترسبة سنوياً","Annual deposited sediment"),fmt(dep,0),"m³/yr"],
+   [L("عمر حتى امتلاء السعة","Life to fill capacity"),fmt(life,1),L("سنة","yr")],
+   [L("فقد سعة سنوي","Annual capacity loss"),fmt(lossPct,3),"%/yr"],
+   [L("إعداد رياح","Wind setup"),fmt(setup,3),"m"],
+   [L("موجة SMB مبسّطة موسومة Hs","SMB wave Hs (simplified/labelled)"),fmt(Hs,3),"m"],
+   [L("خلوص مطلوب مبسّط موسوم","Required freeboard (simplified/labelled)"),fmt(reqFb,3),"m"],
+   [L("هامش خلوص","Freeboard margin"),fmt(margin,3),"m"],
+   [L("نقاط قائمة تعليمية","Educational checklist score"),fmt(score,0)+" / 16",fmt(scorePct,1)+"%"]
+  ]);
+ }
+ $("warn8").textContent=warn8;
+ $("exportStatus").textContent="";
+ renderKpis();
+ drawAllCharts();
+}
+function kpiData(){
+ const g=(s,k)=>state[s]?state[s].out[k]:null;
+ return[
+  [L("FS انزلاق سد جاذبي","Gravity-dam sliding FS"),g("s1","fsSlide"),"–",3],
+  [L("FS انقلاب","Overturning FS"),g("s1","fsOver"),"–",3],
+  [L("لامركزية e","Eccentricity e"),g("s1","e"),"m",2],
+  [L("تخزين حي","Live storage"),g("s2","live"),"Mm³",1],
+  [L("أيام إمداد","Days of supply"),g("s2","days"),L("يوم","day"),0],
+  [L("تصريف مفيض","Spillway discharge"),g("s3","Q"),"m³/s",0],
+  [L("عدد فرود Fr₁","Froude Fr₁"),g("s3","Fr"),"–",2],
+  [L("ذروة خارجة موجّهة (اصطناعي موسوم)","Routed peak outflow (labelled synthetic)"),g("s4","peakOut"),"m³/s",0],
+  [L("توهين ذروة (اصطناعي موسوم)","Peak attenuation (labelled synthetic)"),g("s4","atten"),"%",1],
+  [L("FS أنابيب","Piping FS"),g("s5","fsPiping"),"–",2],
+  [L("FS منحدر ركامي","Embankment slope FS"),g("s6","fsSlope"),"–",2],
+  [L("قدرة مائية","Hydropower"),g("s7","P"),"MW",1],
+  [L("عمر خزان ترسيبي","Sediment reservoir life"),g("s8","life"),L("سنة","yr"),0],
+  [L("هامش خلوص","Freeboard margin"),g("s8","margin"),"m",2]
+ ];
+}
+function renderKpis(){
+ $("kpiGrid").innerHTML=kpiData().map(k=>'<div class="kpi"><div class="k">'+k[0]+'</div><div class="v">'+fmt(k[1],k[3])+'</div><div class="u">'+k[2]+'</div></div>').join("");
+}
+const logEntries=[];
+function renderLog(){
+ const el=$("eventLog");el.innerHTML="";
+ logEntries.forEach(e=>{
+  const div=document.createElement("div");
+  div.innerHTML="<time>"+e.time+"</time> ";
+  div.appendChild(document.createTextNode(L(e.ar,e.en)));
+  el.appendChild(div);
+ });
+}
+function logEvent(ar,en){
+ logEntries.unshift({time:new Date().toLocaleTimeString("en-GB"),ar,en});
+ if(logEntries.length>30)logEntries.length=30;
+ renderLog();
+}
+</script>
+<script>
+"use strict";
+function fitCanvas(c){
+ const r=c.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.5);
+ const w=Math.max(280,r.width),h=220;
+ c.width=w*dpr;c.height=h*dpr;
+ const ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+ return{ctx,w,h};
+}
+function drawLine(id,series,xLabel,yLabel){
+ const c=$(id);if(!c)return;
+ const{ctx,w,h}=fitCanvas(c);
+ ctx.clearRect(0,0,w,h);
+ const padL=58,padR=14,padT=14,padB=36,pw=w-padL-padR,ph=h-padT-padB;
+ let xs=[],ys=[];
+ series.forEach(s=>s.pts.forEach(p=>{if(Number.isFinite(p[0])&&Number.isFinite(p[1])){xs.push(p[0]);ys.push(p[1]);}}));
+ ctx.fillStyle="#a5c8ea";ctx.font="12px system-ui";
+ if(!xs.length){ctx.fillText("—",padL,padT+16);return;}
+ let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(0,...ys),y1=Math.max(...ys);
+ if(x1===x0)x1=x0+1;if(y1===y0)y1=y0+1;
+ const X=x=>padL+(x-x0)/(x1-x0)*pw,Y=y=>padT+ph-(y-y0)/(y1-y0)*ph;
+ ctx.strokeStyle="rgba(125,211,252,.35)";ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){const y=y0+(y1-y0)*i/4;ctx.beginPath();ctx.moveTo(padL,Y(y));ctx.lineTo(padL+pw,Y(y));ctx.stroke();
+  ctx.fillStyle="#a5c8ea";ctx.textAlign="right";ctx.fillText(fmt(y,Math.abs(y)<10?2:0),padL-6,Y(y)+4);}
+ ctx.textAlign="center";
+ for(let i=0;i<=4;i++){const x=x0+(x1-x0)*i/4;ctx.fillText(fmt(x,Math.abs(x)<10?1:0),X(x),h-18);}
+ ctx.fillText(xLabel,padL+pw/2,h-2);
+ ctx.save();ctx.translate(13,padT+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();
+ series.forEach(s=>{
+  ctx.strokeStyle=s.color;ctx.lineWidth=2.4;ctx.beginPath();
+  let started=false;
+  s.pts.forEach(p=>{if(!Number.isFinite(p[0])||!Number.isFinite(p[1]))return;
+   if(!started){ctx.moveTo(X(p[0]),Y(p[1]));started=true;}else ctx.lineTo(X(p[0]),Y(p[1]));});
+  ctx.stroke();
+  if(s.dots){ctx.fillStyle=s.color;s.pts.forEach(p=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),3.4,0,7);ctx.fill();});}
+ });
+ let lx=padL+6;
+ ctx.textAlign="left";
+ series.forEach(s=>{if(!s.label)return;ctx.fillStyle=s.color;ctx.fillRect(lx,padT+2,14,4);
+  ctx.fillStyle="#e8f3ff";ctx.fillText(s.label,lx+18,padT+8);lx+=24+ctx.measureText(s.label).width+16;});
+}
+function drawAllCharts(){
+ const em="#34d399",sky="#7dd3fc",vio="#a78bfa",red="#ef4444",amber="#fbbf24";
+ /* storage */
+ let storePts=[];
+ if(state.s2){const v=state.s2.vals;for(let i=0;i<=40;i++){const z=v.maxZ*i/40;storePts.push([z,storeVolMm3(v.area0,v.depthH,v.expM,z)]);}}
+ drawLine("chartStore",[{pts:storePts,color:em,label:"V(z)"}],L("عمق m","depth m"),"Mm³");
+ drawLine("chartStoreDash",[{pts:storePts,color:em,label:"V(z)"}],L("عمق m","depth m"),"Mm³");
+ /* uplift s1 */
+ drawLine("chartUplift",[{pts:state.s1?state.s1.out.pts:[],color:sky,label:"p(x)",dots:true},
+  {pts:state.s1&&state.s1.out.xR!==null?[[state.s1.out.xR,0],[state.s1.out.xR,state.s1.out.pts[0][1]*0.55]]:[],color:red,label:"xR"}],
+  L("من الكعب m","from heel m"),"kPa");
+ drawLine("chartUpliftDash",[{pts:state.s1?state.s1.out.pts:[],color:sky,label:"p(x)",dots:true}],L("من الكعب m","from heel m"),"kPa");
+ /* spillway rating */
+ let spillPts=[];
+ if(state.s3){const v=state.s3.vals;for(let i=0;i<=30;i++){const H=v.headH*1.6*i/30;const Le=v.crestL-2*(v.piers*v.kp+v.ka)*H;if(Le>0)spillPts.push([H,v.coefC*Le*Math.pow(H,1.5)]);}}
+ drawLine("chartSpill",[{pts:spillPts,color:vio,label:"Q(H)"}],"H m","m³/s");
+ /* routing */
+ let inPts=[],outPts=[];
+ if(state.s4){state.s4.out.series.forEach(p=>{inPts.push([p[0],p[1]]);outPts.push([p[0],p[2]]);});}
+ drawLine("chartRoute",[{pts:inPts,color:amber,label:L("وارد اصطناعي","synthetic inflow")},{pts:outPts,color:em,label:L("خارج","outflow")}],"h","m³/s");
+ drawLine("chartRouteDash",[{pts:inPts,color:amber,label:L("وارد اصطناعي","synthetic inflow")},{pts:outPts,color:em,label:L("خارج","outflow")}],"h","m³/s");
+ /* seepage uplift */
+ drawLine("chartSeep",[{pts:state.s5?state.s5.out.pts:[],color:em,label:L("مع مصرف","with drain"),dots:true},
+  {pts:state.s5?state.s5.out.ptsNo:[],color:red,label:L("بلا مصرف","no drain"),dots:true}],L("من الكعب m","from heel m"),"kPa");
+ /* slope FS vs ru */
+ let slopePts=[];
+ if(state.s6){const v=state.s6.vals,beta=v.beta*Math.PI/180,phi=v.phiP*Math.PI/180;
+  for(let i=0;i<=30;i++){const ru=i/30;const u=ru*v.gammaS*v.slipZ;
+   const fs=(v.cohP+(v.gammaS*v.slipZ*Math.cos(beta)**2-u)*Math.tan(phi))/(v.gammaS*v.slipZ*Math.sin(beta)*Math.cos(beta));
+   slopePts.push([ru,fs]);}}
+ drawLine("chartSlope",[{pts:slopePts,color:sky,label:"FS(ru)"},{pts:state.s6?[[0,1],[1,1]]:[],color:red,label:"FS=1"}],"ru","FS");
+ /* power vs Q */
+ let powPts=[];
+ if(state.s7){const v=state.s7.vals,A=Math.PI*v.penD*v.penD/4;
+  for(let i=0;i<=30;i++){const Q=v.turbQ*1.6*i/30,V=Q/A;
+   const hNet=v.grossH-(v.fricF*(v.penL/v.penD)+v.minorK)*V*V/(2*G);
+   powPts.push([Q,Math.max(hNet,0)>0?1000*G*Q*hNet*v.eta/1e6:0]);}}
+ drawLine("chartPower",[{pts:powPts,color:em,label:"P(Q)"}],"Q m³/s","MW");
+ /* sediment capacity */
+ let sedPts=[];
+ if(state.s8){const v=state.s8.vals,dep=state.s8.out.dep/1e6,life=state.s8.out.life||100;
+  const T=Math.min(Math.max(life,10),500);
+  for(let i=0;i<=30;i++){const t=T*i/30;sedPts.push([t,Math.max(v.capMm3-dep*t,0)]);}}
+ drawLine("chartSed",[{pts:sedPts,color:amber,label:"C(t)"}],L("سنة","yr"),"Mm³");
+ /* csv */
+ let csvIn=[],csvOut=[];
+ if(state.s9){state.s9.rows.forEach(rw=>{csvIn.push([rw.hour,rw.inflow]);csvOut.push([rw.hour,rw.outflow]);});}
+ drawLine("chartCsv",[{pts:csvIn,color:amber,label:L("وارد","inflow")},{pts:csvOut,color:em,label:L("خارج","outflow")}],L("ساعة","hour"),"m³/s");
+}
+/* ---- CSV strict ---- */
+let csvOrigin="sample";
+function sampleCsv(){
+ /* labelled synthetic sample; level generated consistently from cumulative
+    net volume at 12 km² so the volume balance closes (rounding only) */
+ const lines=["hour,inflow_m3s,outflow_m3s,level_m"];
+ const ins=[],outs=[];
+ for(let h=0;h<=24;h++){
+  ins.push(50+1400*Math.pow(Math.max(h,0.001)/10,3)*Math.exp(-3*(h/10-1))*(h===0?0.02:1));
+  const ho=Math.max(h-4,0);
+  outs.push(50+0.62*(1400*Math.pow(Math.max(ho,0.001)/10,3)*Math.exp(-3*(ho/10-1))*(ho===0?0.02:1)));
+ }
+ let cum=0;
+ for(let h=0;h<=24;h++){
+  if(h>0)cum+=((ins[h]+ins[h-1])/2-(outs[h]+outs[h-1])/2)*3600;
+  const level=54.2+cum/12e6;
+  lines.push(h+","+ins[h].toFixed(2)+","+outs[h].toFixed(2)+","+level.toFixed(3));
+ }
+ return lines.join("\n");
+}
+function csvOriginLabel(){
+ const el=$("csvOrigin");
+ if(csvOrigin==="sample")el.textContent=L("المصدر: عيّنة اصطناعية موسومة (ليست بيانات سد حقيقي).","Source: labelled synthetic sample (not real dam data).");
+ else if(csvOrigin==="file")el.textContent=L("المصدر: ملف مستورد من جهازك.","Source: file imported from your device.");
+ else el.textContent=L("المصدر: نص مدخل/معدّل يدوياً.","Source: manually entered/edited text.");
+}
+function analyseCsv(quiet){
+ const text=$("csvText").value;
+ const r=readSec(9);const errs=r.errs.slice();
+ const rawLines=text.split(/\r?\n/);
+ const lines=rawLines.map((s,i)=>[s,i+1]).filter(x=>x[0].trim()!=="");
+ if(lines.length>100001)errs.push(L("صفوف كثيرة جداً (الحد 100000 صف بيانات)","Too many rows (limit 100000 data rows)"));
+ const rows=[];
+ if(!lines.length)errs.push(L("CSV فارغ","CSV is empty"));
+ else{
+  const header=lines[0][0].trim();
+  if(header!=="hour,inflow_m3s,outflow_m3s,level_m")
+   errs.push(L("سطر "+lines[0][1]+": الترويسة يجب أن تكون بالضبط hour,inflow_m3s,outflow_m3s,level_m","Line "+lines[0][1]+": header must be exactly hour,inflow_m3s,outflow_m3s,level_m"));
+  let prevHour=null;
+  for(let i=1;i<lines.length;i++){
+   const[ln,no]=lines[i],parts=ln.split(",");
+   if(parts.length!==4){errs.push(L("سطر "+no+": يجب ٤ أعمدة بالضبط","Line "+no+": exactly 4 columns required"));continue;}
+   const t=parts.map(p=>p.trim());
+   if(t.some(p=>p==="")){errs.push(L("سطر "+no+": قيمة فارغة","Line "+no+": empty value"));continue;}
+   const hour=Number(t[0]),inflow=Number(t[1]),outflow=Number(t[2]),level=Number(t[3]);
+   let ok=true;
+   if(!Number.isInteger(hour)||hour<0||hour>1000000){errs.push(L("سطر "+no+": الساعة يجب أن تكون عدداً صحيحاً بين 0 و1000000","Line "+no+": hour must be an integer between 0 and 1000000"));ok=false;}
+   else if(prevHour!==null&&hour<=prevHour){errs.push(L("سطر "+no+": الساعات يجب أن تتزايد بصرامة","Line "+no+": hours must strictly increase"));ok=false;}
+   if(!Number.isFinite(inflow)||inflow<0||inflow>1e7){errs.push(L("سطر "+no+": الوارد يجب أن يكون رقماً منتهياً بين 0 و1e7","Line "+no+": inflow must be a finite number between 0 and 1e7"));ok=false;}
+   if(!Number.isFinite(outflow)||outflow<0||outflow>1e7){errs.push(L("سطر "+no+": الخارج يجب أن يكون رقماً منتهياً بين 0 و1e7","Line "+no+": outflow must be a finite number between 0 and 1e7"));ok=false;}
+   if(!Number.isFinite(level)||Math.abs(level)>1e5){errs.push(L("سطر "+no+": المنسوب يجب أن يكون رقماً منتهياً ضمن ±1e5","Line "+no+": level must be a finite number within ±1e5"));ok=false;}
+   if(Number.isInteger(hour)&&hour>=0&&hour<=1000000&&(prevHour===null||hour>prevHour))prevHour=hour;
+   if(ok)rows.push({hour,inflow,outflow,level});
+  }
+  if(rows.length<3&&!errs.length)errs.push(L("يلزم ٣ صفوف بيانات صالحة على الأقل","At least 3 valid data rows required"));
+ }
+ if(errs.length){
+  state.s9=null;showSec(9,null,errs);$("warn9").textContent="";if(!r.errs.length)$("csvText").setAttribute("aria-invalid","true");
+  drawAllCharts();
+  if(!quiet)logEvent("فشل تحليل CSV: "+errs.length+" خطأ","CSV analysis failed: "+errs.length+" errors");
+  return false;
+ }
+ const area=r.vals.csvArea;
+ let peakIn=rows[0],peakOut=rows[0],vIn=0,vOut=0;
+ rows.forEach(rw=>{if(rw.inflow>peakIn.inflow)peakIn=rw;if(rw.outflow>peakOut.outflow)peakOut=rw;});
+ const cum=[0];
+ for(let i=1;i<rows.length;i++){
+  const dtH=(rows[i].hour-rows[i-1].hour)*3600;
+  vIn+=(rows[i].inflow+rows[i-1].inflow)/2*dtH;
+  vOut+=(rows[i].outflow+rows[i-1].outflow)/2*dtH;
+  cum.push((vIn-vOut)/1e6);
+ }
+ const residual=(vIn-vOut)/1e6;
+ const dLevel=rows[rows.length-1].level-rows[0].level;
+ const dStorage=area*dLevel;
+ const balanceErr=residual-dStorage;
+ const atten=peakIn.inflow>0?(1-peakOut.outflow/peakIn.inflow)*100:null;
+ const lag=peakOut.hour-peakIn.hour;
+ const maxLevel=Math.max(...rows.map(x=>x.level)),minLevel=Math.min(...rows.map(x=>x.level));
+ /* regression level ~ cum storage */
+ const n=rows.length,mx=cum.reduce((a,b)=>a+b,0)/n,my=rows.reduce((a,b)=>a+b.level,0)/n;
+ let sxy=0,sxx=0,syy=0;
+ rows.forEach((rw,i)=>{sxy+=(cum[i]-mx)*(rw.level-my);sxx+=(cum[i]-mx)**2;syy+=(rw.level-my)**2;});
+ const slope=sxx>0?sxy/sxx:null;
+ const r2=(sxx>0&&syy>0)?Math.min(1,Math.max(0,(sxy*sxy)/(sxx*syy))):null;
+ $("csvText").removeAttribute("aria-invalid");
+ state.s9={vals:r.vals,rows,out:{peakIn:peakIn.inflow,peakInHour:peakIn.hour,peakOut:peakOut.outflow,peakOutHour:peakOut.hour,atten,lag,vInMm3:vIn/1e6,vOutMm3:vOut/1e6,residual,dLevel,dStorage,balanceErr,maxLevel,minLevel,slope,r2,n}};
+ showSec(9,[
+  [L("صفوف","Rows"),fmt(n,0),""],
+  [L("ذروة واردة","Peak inflow"),fmt(peakIn.inflow,1),"m³/s @ h="+peakIn.hour],
+  [L("ذروة خارجة","Peak outflow"),fmt(peakOut.outflow,1),"m³/s @ h="+peakOut.hour],
+  [L("توهين","Attenuation"),fmt(atten,2),"%"],
+  [L("تأخر ذروة","Peak lag"),fmt(lag,0),"h"],
+  [L("حجم وارد","Inflow volume"),fmt(vIn/1e6,3),"Mm³"],
+  [L("حجم خارج","Outflow volume"),fmt(vOut/1e6,3),"Mm³"],
+  [L("متبقّي توازن وارد−خارج","Balance residual in−out"),fmt(residual,3),"Mm³"],
+  [L("تغير تخزين من المنسوب","Storage change from level"),fmt(dStorage,3),"Mm³"],
+  [L("خطأ توازن متبقٍّ−تغير","Balance error residual−change"),fmt(balanceErr,3),"Mm³"],
+  [L("أقصى/أدنى منسوب","Max/min level"),fmt(maxLevel,3)+" / "+fmt(minLevel,3),"m"],
+  [L("انحدار منسوب–تخزين","Level–storage regression slope"),fmt(slope,4),"m/Mm³, R²="+fmt(r2,3)]
+ ]);
+ $("warn9").textContent=csvOrigin==="sample"
+  ?L("عيّنة اصطناعية موسومة — ليست بيانات سد حقيقي.","Labelled synthetic sample — not real dam data."):"";
+ drawAllCharts();
+ if(!quiet)logEvent("حُلّل CSV: "+n+" صفاً، ذروة واردة "+fmt(peakIn.inflow,0),"CSV analysed: "+n+" rows, peak inflow "+fmt(peakIn.inflow,0));
+ return true;
+}
+/* ---- export ---- */
+function csvCell(v){
+ if(v===null||v===undefined)return"";
+ let s=String(v);
+ if(/^[=+\-@\t\r]/.test(s)&&Number.isNaN(Number(s)))s="'"+s;
+ return/[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+function invalidParts(){
+ const bad=[];
+ for(let s=1;s<=8;s++)if(!state["s"+s])bad.push(s);
+ if(!state.s9)bad.push(9);
+ return bad;
+}
+function exportRows(){
+ const rows=[["section","key","value","unit_or_note"]];
+ const secNames={1:"gravity_dam",2:"reservoir",3:"spillway",4:"routing",5:"seepage",6:"embankment",7:"hydropower",8:"sediment_freeboard",9:"csv"};
+ for(let s=1;s<=9;s++){
+  const st=state["s"+s];if(!st)continue;
+  Object.keys(st.vals||{}).forEach(k=>rows.push([secNames[s],"input_"+k,st.vals[k],"input"]));
+  Object.keys(st.out||{}).forEach(k=>{
+   const v=st.out[k];
+   if(typeof v==="number"||typeof v==="boolean")rows.push([secNames[s],k,v,""]);
+   else if(v===null)rows.push([secNames[s],k,"","undefined in this model (shown as —)"]);
+  });
+ }
+ if(state.s8)state.s8.chk.forEach((c,i)=>rows.push(["sediment_freeboard","checklist_"+(i+1),c?1:0,"educational checklist, not official"]));
+ if(state.s4)state.s4.out.series.forEach(p=>rows.push(["routing_series","t_"+p[0]+"h",p[1],"synthetic inflow m3/s; outflow="+p[2]+"; depth_m="+p[3]]));
+ if(state.s1)state.s1.out.pts.forEach(p=>rows.push(["gravity_dam_uplift","x_"+p[0]+"m",p[1],"uplift kPa"]));
+ if(state.s9)state.s9.rows.forEach(rw=>rows.push(["csv_rows","hour_"+rw.hour,rw.inflow,"inflow_m3s; outflow="+rw.outflow+"; level_m="+rw.level]));
+ rows.push(["meta","lab","LAB 67 Dam Reservoir Spillway","educational only, simplified models labelled"]);
+ rows.push(["meta","credit","المطور مرتضى / Developer Mortada","Developer: MURTAZA"]);
+ rows.push(["meta","csv_origin",csvOrigin,csvOrigin==="sample"?"labelled synthetic sample":"user data"]);
+ return rows;
+}
+function download(name,content,type){
+ const blob=new Blob([content],{type:type+";charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function exportBlocked(){
+ const bad=invalidParts();
+ if(bad.length){
+  $("exportStatus").textContent=L("التصدير محجوب: أقسام غير صالحة "+bad.join("، ")+" — أصلح المدخلات أولاً.","Export blocked: invalid sections "+bad.join(", ")+" — fix inputs first.");
+  return true;
+ }
+ return false;
+}
+$("expCsv").addEventListener("click",()=>{
+ if(exportBlocked())return;
+ const rows=exportRows();
+ download("lab67-dam-reservoir-spillway-results.csv","\ufeff"+rows.map(rw=>rw.map(csvCell).join(",")).join("\n"),"text/csv");
+ $("exportStatus").textContent=L("صُدّر CSV: "+rows.length+" صفاً (مدخلات ونتائج وصفوف CSV).","CSV exported: "+rows.length+" rows (inputs, results, CSV rows).");
+ logEvent("تصدير CSV","CSV export");
+});
+$("expJson").addEventListener("click",()=>{
+ if(exportBlocked())return;
+ const payload={lab:"LAB 67 — Dam, Reservoir & Spillway Engineering Lab",credit:"المطور مرتضى / Developer Mortada",developer:"MURTAZA",
+  disclaimer:"Educational only; simplified models labelled; not dam design or official safety assessment.",
+  csvOrigin,exportedAt:new Date().toISOString(),rows:exportRows().slice(1).map(rw=>({section:rw[0],key:rw[1],value:rw[2],note:rw[3]}))};
+ download("lab67-dam-reservoir-spillway-results.json",JSON.stringify(payload,null,2),"application/json");
+ $("exportStatus").textContent=L("صُدّر JSON كامل المدخلات والنتائج.","Full inputs/results JSON exported.");
+ logEvent("تصدير JSON","JSON export");
+});
+</script>
+<script>
+"use strict";
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+let heroVisible=true,heroRaf=null;
+function drawHero(now){
+ const c=$("heroCanvas");if(!c)return;
+ const r=c.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.5);
+ const w=Math.max(300,r.width),h=r.height||300;
+ if(c.width!==Math.round(w*dpr)){c.width=w*dpr;c.height=h*dpr;}
+ const ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+ const t=reducedMotion.matches?0:now/1000;
+ const sky=ctx.createLinearGradient(0,0,0,h);
+ sky.addColorStop(0,"#0a1e42");sky.addColorStop(.6,"#0d3a5e");sky.addColorStop(1,"#07122b");
+ ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ /* sun glow + stars */
+ ctx.fillStyle="rgba(125,211,252,.8)";
+ for(let i=0;i<40;i++){const sx=(i*97.3)%w,sy=(i*53.7)%(h*.45);ctx.globalAlpha=.25+.55*Math.abs(Math.sin(t*.8+i));ctx.fillRect(sx,sy,2,2);}
+ ctx.globalAlpha=1;
+ const sunX=w*.82,sunY=h*.2;
+ const sg=ctx.createRadialGradient(sunX,sunY,4,sunX,sunY,70);
+ sg.addColorStop(0,"rgba(251,191,36,.95)");sg.addColorStop(1,"rgba(251,191,36,0)");
+ ctx.fillStyle=sg;ctx.beginPath();ctx.arc(sunX,sunY,70,0,7);ctx.fill();
+ /* mountains */
+ ctx.fillStyle="#10294d";ctx.beginPath();ctx.moveTo(0,h*.62);
+ for(let x=0;x<=w;x+=w/12)ctx.lineTo(x,h*.62-Math.abs(Math.sin(x*.011+2))*h*.2);
+ ctx.lineTo(w,h*.62);ctx.closePath();ctx.fill();
+ /* dam geometry */
+ const crestY=h*.34,baseY=h*.9,heelX=w*.46,toeX=w*.72,crestRX=w*.53;
+ /* reservoir water left of heel */
+ const waterY=crestY+h*.07;
+ const wg=ctx.createLinearGradient(0,waterY,0,baseY);
+ wg.addColorStop(0,"rgba(56,189,248,.85)");wg.addColorStop(1,"rgba(8,80,120,.95)");
+ ctx.fillStyle=wg;ctx.beginPath();ctx.moveTo(0,baseY);ctx.lineTo(0,waterY);
+ for(let x=0;x<=heelX;x+=8)ctx.lineTo(x,waterY+Math.sin(x*.05+t*2.4)*3);
+ ctx.lineTo(heelX,baseY);ctx.closePath();ctx.fill();
+ /* wave highlights */
+ ctx.strokeStyle="rgba(190,240,255,.75)";ctx.lineWidth=2;ctx.beginPath();
+ for(let x=0;x<=heelX;x+=8){const y=waterY+Math.sin(x*.05+t*2.4)*3;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+ ctx.stroke();
+ /* dam body */
+ const dg=ctx.createLinearGradient(heelX,0,toeX,0);
+ dg.addColorStop(0,"#9fb6cc");dg.addColorStop(.5,"#5f7d99");dg.addColorStop(1,"#33475e");
+ ctx.fillStyle=dg;ctx.beginPath();
+ ctx.moveTo(heelX,baseY);ctx.lineTo(heelX,crestY);ctx.lineTo(crestRX,crestY);ctx.lineTo(toeX,baseY);ctx.closePath();ctx.fill();
+ ctx.strokeStyle="rgba(232,243,255,.5)";ctx.lineWidth=1.5;ctx.stroke();
+ /* crest road + lamps */
+ ctx.fillStyle="#1c2f47";ctx.fillRect(heelX-4,crestY-5,crestRX-heelX+8,6);
+ for(let i=0;i<4;i++){const lx=heelX+8+i*(crestRX-heelX-14)/3;
+  ctx.fillStyle="rgba(251,191,36,"+(0.6+0.4*Math.sin(t*3+i))+")";
+  ctx.beginPath();ctx.arc(lx,crestY-11,3.4,0,7);ctx.fill();}
+ /* spillway flow down downstream face */
+ ctx.strokeStyle="rgba(125,211,252,.9)";ctx.lineWidth=5;ctx.lineCap="round";
+ ctx.beginPath();ctx.moveTo(crestRX,crestY+4);
+ ctx.quadraticCurveTo(w*.63,h*.62,toeX+6,baseY-4);ctx.stroke();
+ ctx.fillStyle="rgba(220,245,255,.95)";
+ for(let i=0;i<14;i++){
+  const p=((t*.55+i/14)%1);
+  const x=(1-p)*(1-p)*crestRX+2*(1-p)*p*w*.63+p*p*(toeX+6);
+  const y=(1-p)*(1-p)*(crestY+4)+2*(1-p)*p*h*.62+p*p*(baseY-4);
+  ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill();
+ }
+ /* stilling basin foam */
+ ctx.fillStyle="rgba(220,245,255,.85)";
+ for(let i=0;i<10;i++){const fx=toeX+8+((i*37+t*60)%(w*.16));ctx.beginPath();ctx.arc(fx,baseY-4-Math.abs(Math.sin(t*4+i))*5,3,0,7);ctx.fill();}
+ /* downstream river */
+ ctx.fillStyle="rgba(14,90,130,.9)";ctx.fillRect(toeX,baseY-3,w-toeX,h-baseY+3);
+ /* powerhouse */
+ ctx.fillStyle="#14324f";ctx.fillRect(w*.8,h*.72,w*.13,h*.18);
+ ctx.fillStyle="#34d399";ctx.fillRect(w*.8,h*.72,w*.13,4);
+ ctx.fillStyle="rgba(251,191,36,.9)";
+ for(let i=0;i<3;i++)ctx.fillRect(w*.815+i*w*.04,h*.78,w*.022,h*.05);
+ /* ground */
+ ctx.fillStyle="#0a1a30";ctx.fillRect(0,baseY,w,h-baseY);
+ ctx.fillStyle="rgba(52,211,153,.5)";ctx.fillRect(0,baseY,w,2);
+}
+function heroLoop(now){
+ drawHero(now);
+ if(!reducedMotion.matches&&heroVisible&&!document.hidden)heroRaf=requestAnimationFrame(heroLoop);
+ else heroRaf=null;
+}
+function startHero(){
+ if(heroRaf!==null)return;
+ if(reducedMotion.matches){drawHero(0);return;}
+ heroRaf=requestAnimationFrame(heroLoop);
+}
+if("IntersectionObserver" in window){
+ new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;if(heroVisible)startHero();},{threshold:0.02}).observe($("heroCanvas"));
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)startHero();});
+if(reducedMotion.addEventListener)reducedMotion.addEventListener("change",startHero);
+window.addEventListener("scroll",()=>{
+ const doc=document.documentElement,max=doc.scrollHeight-doc.clientHeight;
+ $("mzScroll").style.width=(max>0?(doc.scrollTop/max*100):0)+"%";
+},{passive:true});
+window.addEventListener("pointermove",e=>{
+ const g=$("mzGlow");if(g&&!reducedMotion.matches){g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";}
+ if(reducedMotion.matches)return;
+ const fab=$("sabFab"),r=fab.getBoundingClientRect();
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1;
+ const mx=Math.max(-3,Math.min(3,dx/d*3)),my=Math.max(-2.5,Math.min(2.5,dy/d*2.5));
+ fab.querySelectorAll(".pupil").forEach(p=>{p.style.transform="translate("+mx+"px,"+my+"px)";});
+},{passive:true});
+const ARIA={
+ chartStoreDash:["رسم منحنى التخزين","Storage curve chart"],
+ chartRouteDash:["رسم هيدروغراف التوجيه","Routing hydrograph chart"],
+ chartUpliftDash:["رسم ضغط الرفع","Uplift pressure chart"],
+ chartUplift:["رسم ضغط الرفع","Uplift pressure chart"],
+ chartStore:["رسم منحنى التخزين","Storage curve chart"],
+ chartSpill:["رسم تصريف المفيض","Spillway discharge chart"],
+ chartRoute:["رسم هيدروغراف التوجيه","Routing hydrograph chart"],
+ chartSeep:["رسم الرفع مع وبدون مصرف","Uplift with and without drain chart"],
+ chartSlope:["رسم FS مقابل ru","FS versus ru chart"],
+ chartPower:["رسم القدرة مقابل التصريف","Power versus discharge chart"],
+ chartSed:["رسم السعة المتبقية","Remaining capacity chart"],
+ chartCsv:["رسم وارد وخارج CSV","CSV inflow and outflow chart"],
+ heroCanvas:["مشهد سد متحرك: خزان بموجات متحركة وجسم سد خرساني ومفيض يتدفق ومحطة طاقة","Animated dam scene: reservoir with moving waves, concrete dam body, flowing spillway and powerhouse"],
+ mainNav:["تنقّل LAB 67","LAB 67 navigation"],
+ sabFab:["فتح صابونة AI","Open Sabouna AI"],
+ sabClose:["إغلاق صابونة AI","Close Sabouna AI"],
+ sabInput:["سؤال لصابونة AI","Question for Sabouna AI"]
+};
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const k=el.dataset.i18n;
+  el.textContent=lang==="ar"?(AR[k]!==undefined?AR[k]:el.textContent):(EN[k]!==undefined?EN[k]:el.textContent);
+ });
+ Object.keys(ARIA).forEach(id=>{const el=$(id);if(el)el.setAttribute("aria-label",L(ARIA[id][0],ARIA[id][1]));});
+ $("langBtn").textContent=lang==="ar"?"English":"العربية";
+ $("sabInput").placeholder=L("اسأل عن المختبر…","Ask about the lab…");
+ csvOriginLabel();
+ document.title=L("LAB 67 — مختبر هندسة السدود والخزانات والمفيضات","LAB 67 — Dam, Reservoir & Spillway Engineering Lab");
+ $("exportStatus").textContent="";
+ renderLog();
+ computeAll();
+ analyseCsv(true);
+ renderChips();
+}
+$("langBtn").addEventListener("click",()=>{
+ lang=lang==="ar"?"en":"ar";
+ applyLang();
+ logEvent("بُدّلت اللغة إلى العربية","Language switched to English");
+});
+Object.keys(SPECS).forEach(id=>{
+ if(id==="csvArea")$(id).addEventListener("input",()=>analyseCsv(true));
+ else $(id).addEventListener("input",computeAll);
+});
+$("shape").addEventListener("change",computeAll);
+$("drainage").addEventListener("change",computeAll);
+for(let i=1;i<=8;i++)$("chk"+i).addEventListener("change",computeAll);
+let resizeTimer=null;
+window.addEventListener("resize",()=>{
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{drawAllCharts();startHero();},160);
+});
+$("csvAnalyse").addEventListener("click",()=>analyseCsv(false));
+$("csvSample").addEventListener("click",()=>{
+ $("csvText").value=sampleCsv();csvOrigin="sample";csvOriginLabel();analyseCsv(false);
+});
+$("csvDownload").addEventListener("click",()=>{
+ download("lab67-synthetic-sample.csv",sampleCsv(),"text/csv");
+ logEvent("نُزّلت العيّنة الاصطناعية الموسومة","Labelled synthetic sample downloaded");
+});
+$("csvText").addEventListener("input",()=>{
+ if(csvOrigin==="sample"&&$("csvText").value!==sampleCsv()){csvOrigin="manual";csvOriginLabel();}
+ analyseCsv(true);
+});
+$("csvFileBtn").addEventListener("click",()=>$("csvFile").click());
+$("csvFile").addEventListener("change",e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ const reader=new FileReader();
+ reader.onload=()=>{$("csvText").value=String(reader.result||"");csvOrigin="file";csvOriginLabel();analyseCsv(false);};
+ reader.onerror=()=>{logEvent("تعذّرت قراءة ملف CSV","Could not read CSV file");};
+ reader.readAsText(f);
+ e.target.value="";
+});
+/* ---- Sabouna AI ---- */
+const sabHistory=[];
+function sabAdd(text,who){
+ const box=$("sabMsgs"),div=document.createElement("div");
+ div.className="msg "+who;div.textContent=text;
+ box.appendChild(div);box.scrollTop=box.scrollHeight;
+ return div;
+}
+const CHIPS=[
+ ["لخّص لوحة التحكم","Summarise the dashboard"],
+ ["اشرح استقرار السد","Explain dam stability"],
+ ["اشرح توجيه الفيضان","Explain flood routing"],
+ ["ما حدود النموذج؟","What are the model limits?"]
+];
+function renderChips(){
+ const box=$("sabChips");box.innerHTML="";
+ CHIPS.forEach(c=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="chip";b.textContent=L(c[0],c[1]);
+  b.addEventListener("click",()=>sabAsk(L(c[0],c[1])));
+  box.appendChild(b);
+ });
+}
+function sabLocal(q){
+ const s=q.toLowerCase();
+ const has=(...ws)=>ws.some(w=>s.includes(w));
+ if(has("لوحة","مؤشر","dashboard","kpi","لخّص","summar")){
+  const k=kpiData().map(x=>x[0]+": "+fmt(x[1],x[3])+" "+x[2]).join("\n");
+  return L("مؤشراتك الحية الآن:\n","Your live KPIs now:\n")+k;
+ }
+ if(has("استقرار","انزلاق","انقلاب","لامركز","stability","sliding","overturn","eccentr")){
+  if(!state.s1)return L("قسم الاستقرار غير صالح حالياً — أصلح مدخلات القسم ١ أولاً.","Stability section is currently invalid — fix section 1 inputs first.");
+  const o=state.s1.out;
+  return L("من بياناتك الحية: FS انزلاق "+fmt(o.fsSlide,3)+"، FS انقلاب "+fmt(o.fsOver,3)+"، لامركزية e="+fmt(o.e,2)+" m ("+(o.midThird?"داخل الثلث الأوسط":"خارج الثلث الأوسط")+")، ضغط إصبع "+fmt(o.qToe,1)+" kPa وكعب "+fmt(o.qHeel,1)+" kPa. نموذج تعليمي مبسّط موسوم، ليس تصميم سد ولا تقييم سلامة.",
+   "From your live data: sliding FS "+fmt(o.fsSlide,3)+", overturning FS "+fmt(o.fsOver,3)+", eccentricity e="+fmt(o.e,2)+" m ("+(o.midThird?"inside middle third":"outside middle third")+"), toe pressure "+fmt(o.qToe,1)+" kPa, heel "+fmt(o.qHeel,1)+" kPa. Simplified labelled educational model, not dam design or safety assessment.");
+ }
+ if(has("أيام الإمداد","days of supply","إمداد")){return sabLocal(L("خزان","reservoir"));} 
+ if(has("خزان","تخزين","reservoir","storage")&&!has("عمر الخزان","reservoir life")){
+  if(!state.s2)return L("قسم الخزان غير صالح حالياً.","Reservoir section is currently invalid.");
+  const o=state.s2.out;
+  return L("تخزين حي "+fmt(o.live,2)+" Mm³، ميت "+fmt(o.vDead,2)+"، فيضان "+fmt(o.flood,2)+"، أيام إمداد "+fmt(o.days,1)+"، عائد مبسّط موسوم "+fmt(o.yieldQ,2)+" m³/s.",
+   "Live storage "+fmt(o.live,2)+" Mm³, dead "+fmt(o.vDead,2)+", flood "+fmt(o.flood,2)+", days of supply "+fmt(o.days,1)+", labelled simplified yield "+fmt(o.yieldQ,2)+" m³/s.");
+ }
+ if(has("مفيض","بواب","spillway","gate","قفزة","jump","فرود","froude")){
+  if(!state.s3)return L("قسم المفيض غير صالح حالياً.","Spillway section is currently invalid.");
+  const o=state.s3.out;
+  return L("تصريف مفيض "+fmt(o.Q,1)+" m³/s بطول فعال "+fmt(o.Le,2)+" m، بوابة "+fmt(o.Qg,1)+" m³/s، Fr₁="+fmt(o.Fr,3)+"، عمق تابع y₂="+fmt(o.y2,2)+" m. طول الحوض والتكهف مبسّطان موسومان.",
+   "Spillway discharge "+fmt(o.Q,1)+" m³/s at effective length "+fmt(o.Le,2)+" m, gate "+fmt(o.Qg,1)+" m³/s, Fr₁="+fmt(o.Fr,3)+", sequent depth y₂="+fmt(o.y2,2)+" m. Basin length and cavitation simplified/labelled.");
+ }
+ if(has("توجيه","فيضان","routing","flood","puls","توهين")){
+  if(!state.s4)return L("قسم التوجيه غير صالح حالياً.","Routing section is currently invalid.");
+  const o=state.s4.out;
+  return L("Modified Puls على هيدروغراف اصطناعي موسوم: ذروة خارجة "+fmt(o.peakOut,1)+" m³/s، توهين "+fmt(o.atten,2)+"٪، تأخر "+fmt(o.lag,1)+" h، ارتفاع فوق القمة "+fmt(o.rise,3)+" m. سطح مستوٍ موسوم، ليس تنبؤ فيضان.",
+   "Modified Puls on a labelled synthetic hydrograph: peak outflow "+fmt(o.peakOut,1)+" m³/s, attenuation "+fmt(o.atten,2)+"%, lag "+fmt(o.lag,1)+" h, rise above crest "+fmt(o.rise,3)+" m. Labelled level-pool, not flood forecasting.");
+ }
+ if(has("تسرب","أنابيب","piping","seepage","رفع","uplift")){
+  if(!state.s5)return L("قسم التسرب غير صالح حالياً.","Seepage section is currently invalid.");
+  const o=state.s5.out;
+  return L("تسرب كلي "+fmt(o.qTot,4)+" m³/s، تدرج خروج "+fmt(o.iExit,3)+"، حرج "+fmt(o.ic,3)+"، FS أنابيب "+fmt(o.fsPiping,3)+"، رفع مع مصرف "+fmt(o.U,1)+" مقابل بلا مصرف "+fmt(o.UNoDrain,1)+" kN/m.",
+   "Total seepage "+fmt(o.qTot,4)+" m³/s, exit gradient "+fmt(o.iExit,3)+", critical "+fmt(o.ic,3)+", piping FS "+fmt(o.fsPiping,3)+", uplift with drain "+fmt(o.U,1)+" vs without "+fmt(o.UNoDrain,1)+" kN/m.");
+ }
+ if(has("ركامي","منحدر","مرشح","هبوط","انضغاط","embankment","slope","filter","consolidation")){
+  if(!state.s6)return L("قسم الركامي غير صالح حالياً.","Embankment section is currently invalid.");
+  const o=state.s6.out;
+  return L("FS منحدر لانهائي موسوم "+fmt(o.fsSlope,3)+"، احتجاز "+fmt(o.ret,3)+" ("+(o.retOk?"محقق":"غير محقق")+")، نفاذية "+fmt(o.perm,2)+" ("+(o.permOk?"محقق":"غير محقق")+")، هبوط نهائي "+fmt(o.sFinal*1000,1)+" mm وU تقريبية موسومة "+fmt(o.U*100,1)+"٪.",
+   "Labelled infinite-slope FS "+fmt(o.fsSlope,3)+", retention "+fmt(o.ret,3)+" ("+(o.retOk?"met":"not met")+"), permeability "+fmt(o.perm,2)+" ("+(o.permOk?"met":"not met")+"), final settlement "+fmt(o.sFinal*1000,1)+" mm, approximate labelled U "+fmt(o.U*100,1)+"%.");
+ }
+ if(has("طاقة","توربين","مطرقة","power","turbine","hammer","hydropower")){
+  if(!state.s7)return L("قسم الطاقة غير صالح حالياً.","Hydropower section is currently invalid.");
+  const o=state.s7.out;
+  return L("قدرة "+fmt(o.P,2)+" MW برأس صافٍ "+fmt(o.hNet,2)+" m، طاقة "+fmt(o.E,1)+" GWh/yr، مطرقة ΔH="+fmt(o.dH,1)+" m (تخفيض إغلاق بطيء مبسّط موسوم).",
+   "Power "+fmt(o.P,2)+" MW at net head "+fmt(o.hNet,2)+" m, energy "+fmt(o.E,1)+" GWh/yr, hammer ΔH="+fmt(o.dH,1)+" m (simplified labelled slow-closure reduction).");
+ }
+ if(has("ترسيب","خلوص","قائمة","عمر الخزان","sediment","freeboard","checklist","brune","reservoir life")){
+  if(!state.s8)return L("قسم الترسيب غير صالح حالياً.","Sediment section is currently invalid.");
+  const o=state.s8.out;
+  return L("احتجاز Brune مبسّط موسوم "+fmt(o.TE,1)+"٪، عمر خزان "+fmt(o.life,1)+" سنة، هامش خلوص "+fmt(o.margin,3)+" m، نقاط قائمة تعليمية "+o.score+"/16 — ليست تقييماً رسمياً.",
+   "Labelled simplified Brune trap efficiency "+fmt(o.TE,1)+"%, reservoir life "+fmt(o.life,1)+" yr, freeboard margin "+fmt(o.margin,3)+" m, educational checklist "+o.score+"/16 — not an official assessment.");
+ }
+ if(has("csv")){
+  if(!state.s9)return L("بيانات CSV غير صالحة حالياً — راجع أخطاء الأسطر في القسم ٩.","CSV data currently invalid — see line errors in section 9.");
+  const o=state.s9.out;
+  return L("CSV ("+(csvOrigin==="sample"?"عيّنة اصطناعية موسومة":"بياناتك")+"): ذروة واردة "+fmt(o.peakIn,1)+" وخارجة "+fmt(o.peakOut,1)+" m³/s، توهين "+fmt(o.atten,2)+"٪، خطأ توازن "+fmt(o.balanceErr,3)+" Mm³، R² انحدار "+fmt(o.r2,3)+".",
+   "CSV ("+(csvOrigin==="sample"?"labelled synthetic sample":"your data")+"): peak inflow "+fmt(o.peakIn,1)+", outflow "+fmt(o.peakOut,1)+" m³/s, attenuation "+fmt(o.atten,2)+"%, balance error "+fmt(o.balanceErr,3)+" Mm³, regression R² "+fmt(o.r2,3)+".");
+ }
+ if(has("حدود","limits","مبسّط","simplified","تعليمي","educational")){
+  return L("كل النماذج مبسّطة وموسومة: زلزالي شبه ساكن وWestergaard، عائد خزان، طول حوض وتكهف، هيدروغراف اصطناعي وسطح مستوٍ، شبكة جريان بأعداد مدخلة، منحدر لانهائي وru وU(Tv)، تخفيض مطرقة، Brune وSMB، وقائمة تعليمية. ليس تصميم سد ولا تقييم سلامة رسمي ولا بديلاً عن مهندس مرخّص.",
+   "All models simplified and labelled: pseudo-static seismic/Westergaard, reservoir yield, basin length/cavitation, synthetic hydrograph/level-pool, input-count flow net, infinite slope/ru/U(Tv), hammer reduction, Brune/SMB, educational checklist. Not dam design, not official safety assessment, not a substitute for a licensed engineer.");
+ }
+ if(has("من صنع","من طور","who made","developer","المطور")){
+  return L("طوّر هذا المختبر المطور مرتضى / Developer Mortada (Developer: MURTAZA) ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS.",
+   "This lab was developed by المطور مرتضى / Developer Mortada (Developer: MURTAZA) within MURTAZA ENGINEERING & TECHNOLOGY LABS.");
+ }
+ if(has("تواصل","contact","انستغرام","instagram")){
+  return L("تواصل: Instagram @hd34، ‎+17633422732، ‎+447576061496. المنصة الموحدة: murtaza-omr.github.io/murtaza-engineering-labs",
+   "Contact: Instagram @hd34, +17633422732, +447576061496. Unified platform: murtaza-omr.github.io/murtaza-engineering-labs");
+ }
+ return null;
+}
+function isSafetyRequest(q){
+ const s=q.toLowerCase();
+ const real=["سد حقيقي","سدنا","سدّنا","real dam","our dam","my dam","انهيار","collapse","إخلاء","evacuat","هل السد آمن","is the dam safe","تقييم سلامة رسمي","official safety","dam safety","may fail","downstream residents","سلامة السد","سكان المصب","يغادرون","leave now"];
+ return real.some(w=>s.includes(w));
+}
+async function sabAsk(text){
+ const q=(text||"").trim();if(!q)return;
+ sabAdd(q,"user");
+ sabHistory.push({role:"user",content:q});
+ if(isSafetyRequest(q)){
+  const msg=L("لا أستطيع تقييم سلامة سد حقيقي أو إعطاء قرار إخلاء/تشغيل — هذا المختبر تعليمي بنماذج مبسّطة موسومة فقط. لأي قلق حقيقي تواصل فوراً مع الجهة المشغّلة والسلطات المحلية ومهندس سدود مرخّص. أستطيع شرح مفاهيم المختبر وحساباته التعليمية.",
+   "I cannot assess a real dam's safety or give evacuation/operation decisions — this lab is educational with simplified labelled models only. For any real concern contact the operator, local authorities and a licensed dam engineer immediately. I can explain the lab's concepts and educational calculations.");
+  sabAdd(msg,"bot");sabHistory.push({role:"assistant",content:msg});return;
+ }
+ const local=sabLocal(q);
+ if(local){sabAdd(local,"bot");sabHistory.push({role:"assistant",content:local});return;}
+ const thinking=sabAdd(L("صابونة تفكّر…","Sabouna is thinking…"),"bot");
+ try{
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:q,project:"LAB 67 — Dam, Reservoir & Spillway Engineering Lab",lang:lang,history:sabHistory.slice(-10)})
+  });
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const data=await res.json();
+  const reply=(data&&(data.reply||data.message||data.answer))||"";
+  if(!reply)throw new Error("empty");
+  thinking.textContent=reply;
+  sabHistory.push({role:"assistant",content:reply});
+ }catch(err){
+  thinking.textContent=L("تعذّر الوصول لخدمة صابونة العامة الآن ("+err.message+") — لم تُختلق إجابة. أسئلة المختبر المحلية ما زالت تعمل: جرّب «لخّص لوحة التحكم».",
+   "Could not reach the general Sabouna service now ("+err.message+") — no answer was invented. Local lab questions still work: try “Summarise the dashboard”.");
+ }
+}
+$("sabForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const v=$("sabInput").value;$("sabInput").value="";
+ sabAsk(v);
+});
+$("sabFab").addEventListener("click",()=>{
+ const p=$("sabPanel"),open=p.classList.toggle("open");
+ $("sabFab").setAttribute("aria-expanded",open?"true":"false");
+ if(open&&!$("sabMsgs").children.length){
+  sabAdd(L("أهلاً! أنا صابونة AI داخل مختبر السدود والخزانات والمفيضات. اسألني عن أي مؤشر أو قسم وسأجيب من بياناتك الحية، أو سؤالاً عاماً عبر خدمة صابونة.","Hi! I am Sabouna AI inside the Dam, Reservoir & Spillway Lab. Ask about any KPI or section and I will answer from your live data, or a general question via the Sabouna service."),"bot");
+ }
+ if(open)$("sabInput").focus();
+});
+$("sabClose").addEventListener("click",()=>{
+ $("sabPanel").classList.remove("open");
+ $("sabFab").setAttribute("aria-expanded","false");
+ $("sabFab").focus();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&$("sabPanel").classList.contains("open")){
+  $("sabPanel").classList.remove("open");
+  $("sabFab").setAttribute("aria-expanded","false");
+  $("sabFab").focus();
+ }
+});
+/* init */
+$("csvText").value=sampleCsv();
+csvOrigin="sample";csvOriginLabel();
+computeAll();
+analyseCsv(true);
+renderChips();
+startHero();
+logEvent("فُتح LAB 67 — عيّنة CSV اصطناعية موسومة محمّلة","LAB 67 opened — labelled synthetic CSV sample loaded");
+</script>
+</body>
+</html>
